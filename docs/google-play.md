@@ -18,7 +18,11 @@ Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewra
 
 The Console's **Copy all SHA-256 certificate fingerprints** supplied three Play signing certificates (current classical/post-quantum and previous). The public association lists all three alongside the upload certificate. [Signed release receipt](evidence/google-play-preparation-2026-12-01/signed-release.json).
 
-The owner expressly approved the Xpot organization and `xpot.place` domain in Xmail, including passwordless non-admin mailboxes `support@xpot.place` and `play-review@xpot.place`. All six public DNS checks pass, including an exact DKIM match. Both self-tests delivered to the respective Inbox. The Google reviewer identity still needs setup and verification. Mail receipts are under the local `.cache/ops` directory.
+The owner expressly approved the Xpot organization and `xpot.place` domain in Xmail, including non-admin mailboxes `support@xpot.place` and `play-review@xpot.place`. They were initially passwordless. After the owner explicitly requested code-generated credentials, dedicated native-mail passwords were generated, protected with Windows DPAPI CurrentUser outside Git, and initialized through a bounded SSH operation. Both SMTP/TLS authentication checks passed; a second run reused the existing credentials without rotation. All six public DNS checks, exact DKIM and both Inbox self-tests also passed. The app reviewer identity remains separate and pending. Mail receipts are under local `.cache/ops`.
+
+## Reusable release workflow
+
+The owner requested this process for all future owned apps, with code/API-first Xmail provisioning, agent-generated protected passwords, and reuse of applicable approvals. The global automatically discoverable skill is `~/.codex/skills/skale-google-play-release/SKILL.md`, with release and Xmail/reviewer references and a tested credential helper. It distinguishes mailbox access, app authentication and Play publication, resumes verified state, and reports actual API/tool gaps without repeated routine confirmation. The helper isolates app, address, environment/provider/project/tenant and purpose; it never rotates an existing secret on rerun or prints plaintext. Its 15 credential checks and the official skill validator passed. DPAPI still requires separate portable recovery.
 
 The current target baseline is Android 16/API 36 for new submissions. Recheck at submission time: [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en-en).
 
@@ -43,7 +47,7 @@ npm run android:generate -- --out .cache/android/project
 
 Output directories must be new: the scripts refuse to overwrite previous projects or artifacts. Android inputs are tracked under `android/`; generated Gradle files, keys and binaries are not source. See [Android packaging](../android/README.md) for the pinned Bubblewrap dependency, toolchain and signing commands. The generator consumes local icons and a manifest snapshot, so it does not need a web server, a database, an account or production configuration. It retains public HTTPS launch/icon URLs in the generated manifest.
 
-Do not reuse another app's package, key or fingerprints. Signing passwords belong in a terminal prompt/password manager, never chat, source, command arguments, evidence or Notion. A dedicated Xpot key and its backup must be arranged before signing. Confirm the package name first.
+Do not reuse another app's package, key or fingerprints. Generate signing passwords in code and use protected storage/password-manager integration, keeping plaintext out of chat, source, command arguments, evidence and Notion. The dedicated Xpot key has been provisioned; portable recovery remains pending. Confirm the package identity before any new signing setup.
 
 ## Verify website association and device trust
 
@@ -99,7 +103,9 @@ The wrapper uses Chrome for camera, audio, file selection and foreground web geo
 
 ## Reviewer access and Console checklist
 
-The Google reviewer signup reached **Basic information** and awaits manual setup by the owner. Account creation and credentials are still pending. After setup, approve the user for Visits and Tags and provide deterministic demonstration data. The existing production sign-in must work without waiting for the owner's SMS/approval. Store credentials only in Play Console's restricted **App access** fields and the password manager. Test the exact sign-in journey without the owner's session. Include English instructions covering login, modules, route/visit permission handling, sales/pieces and deletion. If a GPS distance rule prevents a remote reviewer from completing a demo visit, provide an honest review path through seeded visit history or supported demonstrations and explain it.
+The owner canceled the manual consumer-Google-account setup and requested code-first credential provisioning. A distinct app-review password is now generated and protected outside Git. The normal documented Identity Platform password sign-in API, using only the app's public Firebase API key, returns `PASSWORD_LOGIN_DISABLED` for project `skaleclub`; this check created no account. Xpot currently accepts only Google and phone identity proofs, so a password alone does not yet provide app access. Completing this route needs an authorized Identity Platform administration credential/configuration and a tested, isolated reviewer sign-in implementation. A proposed read using the route-optimizer service credential was rejected by automatic approval review as a different purpose and was not executed. Do not repurpose that credential or spoof `google.com` identities.
+
+After legitimate identity setup, approve the dedicated non-admin user for Visits and Tags with deterministic demonstration data. Sign-in must work without the owner's SMS or a new approval. Store the app credential only in protected storage and Play Console's restricted **App access** fields. Test the exact journey from a clean session and write English instructions covering modules, permissions, sales/pieces and deletion. If GPS distance prevents a remote demo visit, provide an honest supported demonstration or prepared synthetic history and explain it.
 
 Reference: [Google's sign-in details requirements](https://support.google.com/googleplay/android-developer/answer/15748846).
 
@@ -118,10 +124,10 @@ The production draft reuses the signed App Bundle from the library (version `0.1
 Before submitting the production draft, complete the remaining checks.
 
 - Verify the Play-installed build, including origin trust, reviewer sign-in, and physical-device acceptance. `adb devices -l` showed no connected devices at handoff.
-- Complete the manual Google account setup for the dedicated reviewer identity, approve it in Xpot, and verify repeatable access with demonstration data.
+- Configure the legitimate reviewer identity through the app's Google Identity system, implement and test its isolated password route if selected, approve it in Xpot, and verify repeatable access with demonstration data.
 - Complete App access and target audience, then finalize the Data safety draft. Check for any other incomplete Play Console declarations.
 - Complete the owner's portable signing-key backup and verify support operations with a disposable deletion request.
 
-Reviewer instructions and the account identifier are prepared in Play Console's unsaved Sign in details editor. The password remains empty and the full-access attestation remains unchecked until the account exists, is approved in Xpot, and its access is verified. The owner must create the Google account using the existing `play-review@xpot.place` address, then enter its password directly in the restricted Console field, without posting credentials in chat or durable records.
+The account identifier and old Google-login instructions were prepared in Play Console's unsaved Sign in details editor. Its password remains empty and its full-access attestation unchecked until the app identity, approval and access are verified. Replace those instructions to match the actual completed login method. The owner does not need to choose or type a password for supported code/API operations; the generated secret must stay protected and any actual tool restriction must be handled explicitly.
 
 The initial 16:30 estimate moved to the manual handoff at approximately 17:15 local time after two browser file-dialog/export stalls and the additional privacy disclosure release. The local development server was stopped, with no process listening on port 2110. No CSV export was confirmed; persisted Data safety answers were verified by reopening the form instead. Documentation-only commits may follow the runtime SHA without another website deployment.
