@@ -2,10 +2,10 @@
   "title": "Xpot: Field Sales",
   "shortDescription": "Planeje rotas, registre visitas e vendas e gerencie suas peças QR e NFC.",
   "fullDescription": "Organize seu trabalho em campo com o Xpot, a plataforma de vendas externas e peças QR/NFC da Skale Club.\n\nPLANEJE SEU DIA\nOrganize rotas de prospecção, mantenha os contatos das empresas em um só lugar e acompanhe os próximos passos com tarefas.\n\nREGISTRE CADA VISITA\nConfirme a entrada e a saída com localização, adicione notas e fotos e grave notas de voz. Quando sua equipe habilita as integrações, a transcrição e os resumos com IA ajudam a transformar suas notas em sugestões de ações para você revisar. A localização é usada enquanto a tela correspondente está aberta; o Xpot não rastreia você em segundo plano.\n\nACOMPANHE SUAS VENDAS\nRegistre vendas, produtos e estoque em consignação e acompanhe seu trabalho no painel. Equipes conectadas podem sincronizar a atividade comercial com seu CRM.\n\nGERENCIE SUAS PEÇAS QR E NFC\nAcompanhe kits e peças físicas, vincule as peças às empresas e gerencie seus destinos. As ferramentas disponíveis dependem da sua função e dos módulos habilitados pela equipe.\n\nO Xpot está disponível em português, inglês e espanhol. Entre com Google ou código de verificação por telefone. Novas contas precisam de aprovação para acessar o app.\n\nÉ necessária conexão com a internet para acessar a conta, os mapas e a sincronização. Câmera, microfone, localização e notificações são usados nas funções que você escolhe. Alguns recursos dependem das integrações configuradas pela sua equipe.",
-  "categoryProposal": "BUSINESS",
+  "category": "BUSINESS",
   "website": "https://xpot.place",
   "privacyPolicyUrl": "https://xpot.place/pt/privacy",
   "accountDeletionUrl": "https://xpot.place/pt/delete-account",
-  "supportEmail": null,
-  "status": "Draft; verify support mailbox, screenshots, declarations and reviewer access before submission."
+  "supportEmail": "support@xpot.place",
+  "status": "Portuguese listing saved and read back in Play Console. Visuals are inherited from the English listing. Production release remains a draft."
 }

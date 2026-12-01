@@ -40,7 +40,8 @@
       "path": ".cache/android/project/app/build/outputs/apk/release/app-release-unsigned.apk"
     }
   ],
-  "kind": "local unsigned preparation",
+  "kind": "initial local unsigned preparation",
+  "updatedReleaseState": "signed-release.json",
   "versionCode": "1",
   "packageId": "com.xpot.app",
   "signed": false,

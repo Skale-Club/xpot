@@ -1,6 +1,6 @@
 # Xpot on Google Play
 
-Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewrap/TWA pattern. The owner subsequently authorized completion through publication and confirmed the legal declarations and store title **Xpot: Field Sales**. The first signed build is published in internal testing; public production submission remains in progress.
+Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewrap/TWA pattern. The owner authorized completion through publication and confirmed the store title **Xpot: Field Sales**. Version `0.1.0` (code `1`) is active in internal testing for the owner account. The same bundle is saved in an unsubmitted production draft targeting Brazil and the United States.
 
 ## Release identity and status
 
@@ -11,24 +11,25 @@ Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewra
 | Origin and launch | `https://xpot.place/dashboard`; PWA id `/`, scope `/` preserved |
 | Android baseline | Min SDK 24, compile/target SDK 36; Bubblewrap Core 1.27.0 |
 | Local Android project | Generated from tracked inputs into ignored `.cache/android/project`; signed artifacts in `.cache/android/signed` |
-| Domain association | Public `/.well-known/assetlinks.json` includes the dedicated upload certificate and all three Play Console SHA-256 signing fingerprints; website release pending |
+| Domain association | The deployed `/.well-known/assetlinks.json` includes the dedicated upload certificate and all three Play Console SHA-256 signing fingerprints. Public web checks pass. Play-installed device trust still needs verification |
 | Account deletion | Public `/delete-account`, `/pt/delete-account`, `/es/delete-account`; linked from Settings and privacy. Support-assisted requests, fulfilled through the existing admin deletion workflow |
-| Store listing | EN/PT/ES copy, opaque 512px icon and three 1024×500 feature graphics in `android/store-listing/`; real release screenshots still required |
-| Console / signing | RSA-4096 dedicated Xpot upload key outside Git, generated password protected with Windows DPAPI CurrentUser. Signed AAB/APK verification and bundletool validation pass. Version `0.1.0`/code 1 is available in internal testing (no testers selected yet). Portable key/password backup remains the owner's responsibility |
+| Store listing | EN-US, PT-BR, and ES-419 listings saved and read back in Play Console. Portuguese and Spanish inherit the five English demonstration screenshots, the existing 512px icon, and the English feature graphic |
+| Console / signing | RSA-4096 dedicated Xpot upload key outside Git, generated password protected with Windows DPAPI CurrentUser. Signed AAB/APK verification and bundletool validation pass. Version `0.1.0`/code 1 is active in internal testing for the owner. Portable key/password backup remains the owner's responsibility |
 
-Signing and Console evidence: `docs/evidence/google-play-preparation-2026-12-01/signed-release.json`. The Console's **Copy all SHA-256 certificate fingerprints** supplied three Play signing certificates (current classical/post-quantum and previous); all are included alongside the upload certificate to cover installations signed by either generation. No signing-key rotation or protection setting was changed by this work.
+The Console's **Copy all SHA-256 certificate fingerprints** supplied three Play signing certificates (current classical/post-quantum and previous). The public association lists all three alongside the upload certificate. [Signed release receipt](evidence/google-play-preparation-2026-12-01/signed-release.json).
 
-The owner separately approved provisioning the Xpot organization/domain and passwordless non-admin support/reviewer mailboxes in Xmail after automatic approval review requested narrower authorization. Both mailboxes and six folders each were created in one bounded transaction; public DNS validation and Google reviewer identity remain in progress. No outreach or mailbox passwords were created.
+The owner expressly approved the Xpot organization and `xpot.place` domain in Xmail, including passwordless non-admin mailboxes `support@xpot.place` and `play-review@xpot.place`. All six public DNS checks pass, including an exact DKIM match. Both self-tests delivered to the respective Inbox. The Google reviewer identity still needs setup and verification. Mail receipts are under the local `.cache/ops` directory.
 
 The current target baseline is Android 16/API 36 for new submissions. Recheck at submission time: [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en-en).
 
-## Local verification on December 1
+## Verification on December 1
 
-- Generated and compiled the unsigned Android release: 45 Gradle tasks passed in 1 minute 13 seconds, one worker and 768 MB heap. Bundletool 1.18.3 validates the AAB; packaged identity is `com.xpot.app`, version `0.1.0`/code 1, min/target SDK 24/36.
-- The AAB and APK are unsigned and cannot be uploaded/installed as a release until signed. The packaged manifest requests notification permission and its internal receiver signature permission, without background location, SMS, contacts or broad storage permissions.
-- 44 focused Vitest tests and 8 Android preparation tests pass; TypeScript and the complete production website build pass. Existing Vite large-chunk and build-script Node deprecation warnings remain.
-- Public readback confirms the existing manifest, privacy page and configured support channel. Digital Asset Links and the new account deletion page are not deployed. No real WhatsApp request, account deletion, device acceptance, signing or Console submission was performed.
-- Evidence and artifact SHA-256 hashes: [preparation receipt](evidence/google-play-preparation-2026-12-01/preparation.json). The generated binaries remain under ignored `.cache/android/project/app/build/outputs/`.
+- Commit `931b213ddd663dc0ab9f2b4d0c4ba9ec7ad976af` reached `main` and `dev`. CI and deployment succeeded. The deployment verified the exact release SHA through public readiness. [CI run 46743560497](https://github.com/Skale-Club/xpot/actions/runs/46743560497) · [Deploy run 46744345060](https://github.com/Skale-Club/xpot/actions/runs/46744345060).
+- `npm run android:check-web` passed all public checks, including the manifest, Digital Asset Links, account-deletion page, configured support, and privacy page.
+- The initial local unsigned build completed 45 Gradle tasks in 73 seconds with one worker and a 768 MB heap. Bundletool 1.18.3 validated that AAB. The packaged manifest requests notification permission and an internal receiver signature permission. [Initial preparation receipt](evidence/google-play-preparation-2026-12-01/preparation.json).
+- 44 focused Vitest tests and 8 Android preparation tests passed, along with TypeScript and the complete production website build. Existing Vite large-chunk and build-script Node deprecation warnings remain.
+- Signed AAB/APK signature verification and bundletool validation passed. Play Console shows the uploaded AAB in internal testing. Physical-device acceptance and a real support-assisted deletion request remain pending.
+- The inbound source audit found no external payment-provider webhooks. It verified the configured bearer-authentication contracts for the internal integration APIs. Eight negative production checks returned HTTP 401 for missing and invalid credentials on `/api/integrations/stuscle/wholesale/verify`, `/api/integrations/stuscle/wholesale/orders`, `/api/xpot/inbound/prospects`, and `/api/xpot/inbound/tasks`. The unit suite covers the successful business path for the organization fix. No real production events were sent. The local receipt is `.cache/ops/negative-inbound-probes.json`.
 
 ## Reproduce the Android project
 
@@ -43,7 +44,7 @@ Output directories must be new: the scripts refuse to overwrite previous project
 
 Do not reuse another app's package, key or fingerprints. Signing passwords belong in a terminal prompt/password manager, never chat, source, command arguments, evidence or Notion. A dedicated Xpot key and its backup must be arranged before signing. Confirm the package name first.
 
-## Publish the website association before testing trust
+## Verify website association and device trust
 
 1. Register the dedicated Xpot upload certificate and Play App Signing certificate under their explicit roles in `android/release.config.json`, and synchronize the public list in `shared/androidTwa.ts`. `tests/android-twa.test.ts` checks these sources agree.
 2. Validate the targeted tests and normal website release checks, then obtain the owner's release authorization before push/deploy.
@@ -61,22 +62,25 @@ The route is available without a session, including blocked/pending users and pe
 
 Reference: [Google account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en).
 
-## Data safety preparation
+## Data safety draft
 
-The following is a code inventory for completing the actual Console form, not a submitted declaration. Data processed by the first-party website and its integrations remains relevant when packaged as a TWA. Complete purpose, optional/required, retention, sharing/service-provider and ephemeral-processing choices from the actual release configuration; do not answer “no data collected” just because the Android wrapper is small.
+Play Console Preview shows all 19 selected data types and their completed usage answers. The form was saved as a draft. Play Console requires the reviewer sign-in details and target-audience form before final save. The draft declares encryption in transit, account creation using OAuth or username with other authentication, the public account-deletion URL, and no separate partial-data-deletion option.
 
-| Data to review | Why it exists / code evidence |
+| Data in the draft | Why it exists / code evidence |
 | --- | --- |
-| Name, email, phone, profile photo, account identifiers | Google/phone login, profile, access control; `server/auth/`, profile routes |
-| Precise location | Visit check-in/out, active visit/map position, location-based prospecting; inspect `client/src/pages/xpot/hooks/GeoProvider.tsx` and visit routes. No background-location feature is requested by this wrapper |
+| Name, email, user IDs, address, phone, other personal info | Account management, profile and access control. Seller applications require a vehicle-availability answer in `server/auth/phoneAuth.ts`, stored with application acknowledgments |
+| Approximate and precise location | Required work city/region from signup. GPS supports visit check-in/out, active visit maps, and location-based prospecting in `client/src/pages/xpot/hooks/GeoProvider.tsx` and visit routes |
 | Voice recordings, transcripts and notes | Visit notes; audio can be sent to configured Groq/OpenAI transcription and transcript/business context to configured OpenRouter/Gemini |
-| Photos and other uploaded business content | Private R2 business/visit files; public avatars and branding; `server/lib/files.ts` |
-| Business contacts, messages, tasks and opportunities | User-entered work records, CRM synchronization and customer panel; check enabled module scope |
-| Sales and order/purchase history | Sales/consignment records and physical kit orders. Payment-method recording is not payment-card processing |
-| App interactions, device/browser info and diagnostics | QR/NFC scan statistics, client error reports and configured Sentry error reporting; `server/tags/`, `client/src/lib/errorReporting.ts`, `server/instrument.ts` |
+| Photos and files/documents | Private R2 business/visit files, public avatars and branding, and actual PDF artwork uploads for customer orders. See `server/lib/files.ts` and `server/customerOrders/service.ts` |
+| Business contacts and other user-generated content | User-entered CRM contact details, notes, tasks, and opportunities. Visit transcripts and notes are included as user-generated content. WhatsApp support takes place in the separate WhatsApp app |
+| Purchase history | Sale and physical order records persist amounts, payment method categories, payment status and paid amounts as transaction fields in `server/routes/xpot/sales.ts` |
+| App interactions and in-app search history | Scan activity, lesson progress, search queries transmitted to Places, and persisted prospecting searches. See `server/routes/xpot/place-search.ts` and `shared/schema/prospecting.ts` |
+| Crash logs and diagnostics | Client error reports and configured Sentry error reporting in `client/src/lib/errorReporting.ts` and `server/instrument.ts` |
 | Device push subscription endpoint/keys | Optional web-push delivery; assess device/other identifiers based on actual enrollment behavior |
 
-Review Google Identity Platform, Hetzner/Coolify, Cloudflare R2, configured AI providers, maps/tile services, Xphere/legacy CRM, notifications and Sentry against the actual production integrations. No advertising SDK was found in this preparation. Do not claim all external transfers are excluded from “sharing” without checking Google's service-provider definitions and contracts. Reference: [Data safety form guidance](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
+The draft marks name, email, user IDs, other personal info, approximate location, app interactions, crash logs and diagnostics as required. It marks the other types as optional feature data and all 19 as non-ephemeral because the relevant types have retained records or stored queries. The draft omits Other financial info and Other in-app messages.
+
+The draft marks name, email, phone, other personal info and approximate location as shared because signup notifications send those fields to a Telegram admin group. For other relevant flows, the draft assumes providers process data on Xpot's behalf and that transfers from user-initiated Maps, AI transcription, and connected CRM actions are expected by the user. Google's exceptions depend on the recipient's role and on user expectations or consent for the transfer. [Google Play Data safety guidance](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en).
 
 ## Payments, permissions and device acceptance
 
@@ -94,18 +98,27 @@ The wrapper uses Chrome for camera, audio, file selection and foreground web geo
 
 ## Reviewer access and Console checklist
 
-Prepare a dedicated Google review identity, preapproved with Visits and Tags and deterministic demonstration data. The existing production sign-in must work without waiting for the owner's SMS/approval. Store credentials only in Play Console's restricted **App access** fields and the password manager. Test the exact sign-in journey without the owner's session; never enable a development-auth bypass in production. Include English instructions covering login, modules, route/visit permission handling, sales/pieces and deletion. If a GPS distance rule prevents a remote reviewer from completing a demo visit, provide an honest review path through seeded visit history or supported demonstrations and explain it; do not forge device location.
+The Google reviewer signup reached **Basic information** and awaits manual setup by the owner. Account creation and credentials are still pending. After setup, approve the user for Visits and Tags and provide deterministic demonstration data. The existing production sign-in must work without waiting for the owner's SMS/approval. Store credentials only in Play Console's restricted **App access** fields and the password manager. Test the exact sign-in journey without the owner's session. Include English instructions covering login, modules, route/visit permission handling, sales/pieces and deletion. If a GPS distance rule prevents a remote reviewer from completing a demo visit, provide an honest review path through seeded visit history or supported demonstrations and explain it.
 
 Reference: [Google's sign-in details requirements](https://support.google.com/googleplay/android-developer/answer/15748846).
 
-Before any submission, complete all of these:
+Play Console has saved the privacy policy. The saved Ads, Advertising ID, and Government app answers are **No**, and both the Health features and Financial features answers are **None**. Target audience and Data safety remain the expected outstanding quick checks after saving Advertising ID.
 
-- Confirm app/package identity and a monitored support email; no new mailbox is provisioned here.
-- Dedicated upload key, secure backup, signed AAB/APK, certificate verification and Play App Signing enrollment.
-- Actual public website release and both role-specific fingerprints passing the public/device checks.
-- Real demonstration screenshots and approved store copy/graphics.
-- Privacy policy, Data safety, account deletion, ads, target audience and content-rating questionnaires, plus any other declarations shown by the Console. Rating is questionnaire-derived, not guessed from the business audience.
-- Repeatable review access and physical acceptance described above.
-- Confirm countries explicitly, including the owner's United States access; retain any existing countries. The SimulaGol Brazil-only visibility incident is not a pattern to repeat.
-- Run the mandatory webhook/security launch checks if any inbound integration is enabled; this preparation does not certify production webhook configuration or send live test events.
-- Owner authorization for pushing/releasing the website and for uploading/submitting Play changes. This task has made neither external release.
+The **Business** category and store contact details (`support@xpot.place` and `https://xpot.place`) are published in Play Console. The saved English listing contains five 525×933 JPEGs captured from the running local app with the existing Ana demo account and fictional data in a 540×960 viewport. They cover Visits home, Sales, Customers, Tags home, and Pieces. Only the feature graphic carries the AI-assisted label. [Phone screenshots](../android/store-listing/screenshots).
+
+The Portuguese and Latin American Spanish listings have their saved translations and inherit the English visuals. Play Console shows the inherited account trader status as **Yes**. The saved terms URL `https://xpot.place/terms` returned public HTTP 200.
+
+The owner explicitly authorized accepting the IARC terms. The saved questionnaire returned **Brazil 12+**, **ESRB Teen**, and **PEGI Parental Guidance**, with **Users Interact** and **Shares Location** interactive elements.
+
+The owner explicitly approved applying the **Xpot internal testers** list. Play Console readback showed the track **Active**, with the list selected and one owner account. [Internal test opt-in](https://play.google.com/apps/internaltest/4701237435366652878).
+
+The production draft reuses the signed App Bundle from the library (version `0.1.0`, code `1`, min SDK 24, target SDK 36, Play delivery size 716 KB). Release notes are saved for EN-US, PT-BR, and ES-419. Publishing overview showed 11 pending changes after saving the draft. Brazil and the United States were saved and read back as the two targeted countries.
+
+Before submitting the production draft, complete the remaining checks.
+
+- Verify the Play-installed build, including origin trust, reviewer sign-in, and physical-device acceptance. `adb devices -l` showed no connected devices at handoff.
+- Complete the manual Google account setup for the dedicated reviewer identity, approve it in Xpot, and verify repeatable access with demonstration data.
+- Complete App access and target audience, then finalize the Data safety draft. Check for any other incomplete Play Console declarations.
+- Complete the owner's portable signing-key backup and verify support operations with a disposable deletion request.
+
+The handoff moved from the 16:30 estimate to about 17:00 local time after browser stalls and the manual reviewer signup step. The local development server was stopped, with no process listening on port 2110.

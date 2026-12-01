@@ -1,4 +1,5 @@
 {
+  "date": "2026-12-01",
   "artifacts": [
     {
       "bytes": 1363334,
@@ -13,8 +14,178 @@
   ],
   "uploadCertificateSha256": "A5:65:33:B3:3B:5F:BF:69:D7:1D:3B:A9:7F:D3:0B:14:DF:AA:B7:10:D1:0B:B5:5C:6F:F2:16:E6:40:F2:91:CC",
   "signed": true,
-  "uploaded": false,
+  "uploaded": true,
   "packageId": "com.xpot.app",
   "versionCode": 1,
-  "versionName": "0.1.0"
+  "versionName": "0.1.0",
+  "verification": {
+    "aabSignature": "passed",
+    "apkSignature": "passed",
+    "bundletoolValidation": "passed"
+  },
+  "playConsole": {
+    "appId": "4975931536316650085",
+    "title": "Xpot: Field Sales",
+    "internalTesting": {
+      "release": "active",
+      "testersSelected": true,
+      "listName": "Xpot internal testers",
+      "ownerAccountsInList": 1,
+      "trackAssignment": "saved and read back after explicit owner authorization",
+      "testerAccessActive": true,
+      "optInUrl": "https://play.google.com/apps/internaltest/4701237435366652878"
+    },
+    "production": "draft",
+    "productionRelease": {
+      "status": "saved; not submitted",
+      "reusedLibraryBundle": true,
+      "versionName": "0.1.0",
+      "versionCode": 1,
+      "minSdk": 24,
+      "targetSdk": 36,
+      "playDeliverySize": "716 KB",
+      "savedReleaseNotesLocales": ["en-US", "pt-BR", "es-419"],
+      "publishingOverviewPendingChanges": 11,
+      "savedTargetedCountries": ["Brazil", "United States"]
+    },
+    "reviewerGoogleSetup": {
+      "stage": "Basic information",
+      "status": "pending manual owner setup",
+      "accountCreated": false,
+      "reviewerCredentialCreated": false
+    },
+    "publishedStoreSettings": {
+      "category": "Business",
+      "supportEmail": "support@xpot.place",
+      "website": "https://xpot.place"
+    },
+    "englishStoreListing": {
+      "status": "saved; ready to send for review",
+      "copyReadBack": true,
+      "iconUploaded": true,
+      "featureGraphicUploaded": true,
+      "aiAssistedAssets": ["feature graphic"]
+    },
+    "localizedStoreListings": {
+      "pt-BR": { "status": "saved and read back", "inheritsVisualsFrom": "en-US" },
+      "es-419": { "status": "saved and read back", "inheritsVisualsFrom": "en-US" }
+    },
+    "traderStatus": { "source": "inherited from developer account", "trader": true },
+    "terms": { "url": "https://xpot.place/terms", "saved": true, "publicHttpStatus": 200 },
+    "storeScreenshots": {
+      "status": "five screenshots uploaded and saved in the English listing",
+      "source": "running local app with the existing Ana demo account and fictional data",
+      "viewport": { "width": 540, "height": 960 },
+      "image": { "width": 525, "height": 933, "format": "JPEG" },
+      "files": [
+        "android/store-listing/screenshots/01-visits-home.jpg",
+        "android/store-listing/screenshots/02-sales.jpg",
+        "android/store-listing/screenshots/03-customers.jpg",
+        "android/store-listing/screenshots/04-tags-home.jpg",
+        "android/store-listing/screenshots/05-pieces.jpg"
+      ]
+    },
+    "savedDeclarations": {
+      "privacyPolicy": "saved",
+      "containsAds": false,
+      "advertisingId": false,
+      "governmentApp": false,
+      "healthFeatures": [],
+      "financialFeatures": []
+    },
+    "iarc": {
+      "termsAcceptanceOwnerAuthorized": true,
+      "questionnaire": "saved",
+      "ratings": {
+        "Brazil": "12+",
+        "ESRB": "Teen",
+        "PEGI": "Parental Guidance"
+      },
+      "interactiveElements": ["Users Interact", "Shares Location"]
+    },
+    "dataSafety": {
+      "status": "draft saved; final save blocked",
+      "previewUsageComplete": true,
+      "dataTypeCount": 19,
+      "required": ["Name", "Email address", "User IDs", "Other personal info", "Approximate location", "App interactions", "Crash logs", "Diagnostics"],
+      "optional": ["Address", "Phone number", "Purchase history", "Precise location", "Photos", "Voice or sound recordings", "Contacts", "Files and docs", "In-app search history", "Other user-generated content", "Device or other IDs"],
+      "ephemeral": [],
+      "shared": ["Name", "Email address", "Phone number", "Other personal info", "Approximate location"],
+      "sharingBasis": "Telegram admin notifications include registration contact and profile information. Draft applies service-provider and user-initiated exceptions to other eligible flows.",
+      "encryptionInTransit": true,
+      "accountCreationMethods": ["OAuth", "Username and other authentication"],
+      "accountDeletionUrl": "https://xpot.place/delete-account",
+      "partialDataDeletion": false,
+      "finalSaveDependencies": ["App access sign-in details", "Target audience and content"]
+    },
+    "pending": [
+      "Google reviewer identity and access",
+      "target audience and final Data safety save",
+      "Play-installed device acceptance",
+      "production submission"
+    ]
+  },
+  "handoff": {
+    "connectedAndroidDevices": 0,
+    "localDevServerPort": 2110,
+    "localDevServerListening": false,
+    "estimatedLocalTime": "16:30",
+    "actualLocalTimeApprox": "17:00",
+    "delayReason": "browser stalls and manual reviewer signup handoff"
+  },
+  "negativeInboundAuthentication": {
+    "testedAt": "2026-12-01T21:17:53.993Z",
+    "sourceAudit": "internal bearer API contracts verified; no external payment-provider webhooks found",
+    "positiveBusinessPath": "organization fix covered by unit tests",
+    "productionBusinessEventsSent": false,
+    "responses": 8,
+    "expectedAndObservedHttpStatus": 401,
+    "credentialCases": ["missing", "invalid"],
+    "paths": [
+      "/api/integrations/stuscle/wholesale/verify",
+      "/api/integrations/stuscle/wholesale/orders",
+      "/api/xpot/inbound/prospects",
+      "/api/xpot/inbound/tasks"
+    ],
+    "localReceipt": ".cache/ops/negative-inbound-probes.json"
+  },
+  "websiteRelease": {
+    "commit": "931b213ddd663dc0ab9f2b4d0c4ba9ec7ad976af",
+    "branches": ["main", "dev"],
+    "ci": {
+      "runId": "46743560497",
+      "result": "success"
+    },
+    "deployment": {
+      "runId": "46744345060",
+      "result": "success",
+      "exactReadinessShaVerified": true
+    },
+    "androidCheckWeb": {
+      "date": "2026-12-01",
+      "result": "all checks passed"
+    }
+  },
+  "xmail": {
+    "ownerApprovedOrganizationDomainAndMailboxes": true,
+    "domain": "xpot.place",
+    "status": "verified",
+    "publicDnsChecksPassed": 6,
+    "exactDkimMatch": true,
+    "mailboxes": [
+      {
+        "address": "support@xpot.place",
+        "role": "viewer",
+        "hasPassword": false,
+        "selfTest": "delivered to inbox"
+      },
+      {
+        "address": "play-review@xpot.place",
+        "role": "viewer",
+        "hasPassword": false,
+        "selfTest": "delivered to inbox"
+      }
+    ],
+    "localReceipts": ".cache/ops"
+  }
 }

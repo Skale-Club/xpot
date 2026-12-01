@@ -2,10 +2,10 @@
   "title": "Xpot: Field Sales",
   "shortDescription": "Plan routes, record visits and sales, and manage your QR and NFC pieces.",
   "fullDescription": "Keep your field work together with Xpot, the field sales and QR/NFC platform from Skale Club.\n\nPLAN YOUR DAY\nOrganize prospecting routes, keep business contacts in one place and follow up with tasks.\n\nRECORD EACH VISIT\nConfirm check-in and check-out with location, add notes and photos, and record voice notes. When enabled by your team, transcription and AI summaries help turn those notes into suggested actions for you to review. Location is used while the relevant screen is open; Xpot does not track you in the background.\n\nFOLLOW YOUR SALES\nRecord sales, products and consigned stock, and see your work in the dashboard. Connected teams can synchronize business activity with their CRM.\n\nMANAGE YOUR QR AND NFC PIECES\nTrack kits and physical pieces, assign them to businesses and manage their destinations. Available tools depend on your role and the modules your team enables.\n\nXpot supports English, Portuguese and Spanish. Sign in with Google or a phone verification code. New accounts require approval before entering the workspace.\n\nXpot requires an internet connection for account access, maps and synchronization. Camera, microphone, location and notifications are used for the features you choose. Some features require your team's integrations to be configured.",
-  "categoryProposal": "BUSINESS",
+  "category": "BUSINESS",
   "website": "https://xpot.place",
   "privacyPolicyUrl": "https://xpot.place/privacy",
   "accountDeletionUrl": "https://xpot.place/delete-account",
-  "supportEmail": null,
-  "status": "Draft; verify support mailbox, screenshots, declarations and reviewer access before submission."
+  "supportEmail": "support@xpot.place",
+  "status": "English listing saved in Play Console and ready to send for review, with five screenshots, icon and feature graphic. Production release remains a draft."
 }
