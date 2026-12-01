@@ -53,6 +53,9 @@ jobs:
       - name: Type check
         run: npm run check
 
+      - name: Android packaging inputs
+        run: npm run android:test
+
       # The print pipeline (docs/PRINT_EXECUTION_PLAN.md): every Python file compiles, and the parts that need no
       # geometry packages, fonts or slicer (bed recipe, builder registry, catalog) pass their tests.
       - name: Print pipeline
