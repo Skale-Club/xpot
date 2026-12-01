@@ -24,6 +24,7 @@ The current target baseline is Android 16/API 36 for new submissions. Recheck at
 
 ## Verification on December 1
 
+- Follow-up release `0658fbef966f564d5cbe9165cdd14307a4d1bd46` explicitly identifies Telegram's completed-application data in all three privacy policies. The 17 targeted legal/SEO tests, [dev CI 46755146466](https://github.com/Skale-Club/xpot/actions/runs/46755146466), [main CI 46755943887](https://github.com/Skale-Club/xpot/actions/runs/46755943887), and [deploy 46756566040](https://github.com/Skale-Club/xpot/actions/runs/46756566040) passed. Public `/api/version` matches that exact SHA; all public Android web checks passed again and browser readback confirmed the Telegram disclosure in EN/PT/ES.
 - Commit `931b213ddd663dc0ab9f2b4d0c4ba9ec7ad976af` reached `main` and `dev`. CI and deployment succeeded. The deployment verified the exact release SHA through public readiness. [CI run 46743560497](https://github.com/Skale-Club/xpot/actions/runs/46743560497) · [Deploy run 46744345060](https://github.com/Skale-Club/xpot/actions/runs/46744345060).
 - `npm run android:check-web` passed all public checks, including the manifest, Digital Asset Links, account-deletion page, configured support, and privacy page.
 - The initial local unsigned build completed 45 Gradle tasks in 73 seconds with one worker and a 768 MB heap. Bundletool 1.18.3 validated that AAB. The packaged manifest requests notification permission and an internal receiver signature permission. [Initial preparation receipt](evidence/google-play-preparation-2026-12-01/preparation.json).
@@ -121,4 +122,6 @@ Before submitting the production draft, complete the remaining checks.
 - Complete App access and target audience, then finalize the Data safety draft. Check for any other incomplete Play Console declarations.
 - Complete the owner's portable signing-key backup and verify support operations with a disposable deletion request.
 
-The handoff moved from the 16:30 estimate to about 17:00 local time after browser stalls and the manual reviewer signup step. The local development server was stopped, with no process listening on port 2110.
+Reviewer instructions and the account identifier are prepared in Play Console's unsaved Sign in details editor. The password remains empty and the full-access attestation remains unchecked until the account exists, is approved in Xpot, and its access is verified. The owner must create the Google account using the existing `play-review@xpot.place` address, then enter its password directly in the restricted Console field, without posting credentials in chat or durable records.
+
+The initial 16:30 estimate moved to the manual handoff at approximately 17:15 local time after two browser file-dialog/export stalls and the additional privacy disclosure release. The local development server was stopped, with no process listening on port 2110. No CSV export was confirmed; persisted Data safety answers were verified by reopening the form instead. Documentation-only commits may follow the runtime SHA without another website deployment.
