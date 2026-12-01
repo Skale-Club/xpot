@@ -1,0 +1,53 @@
+{
+  "minSdk": "24",
+  "versionName": "0.1.0",
+  "productionReadback": {
+    "privacy": "passed",
+    "pwaManifest": "passed",
+    "supportConfigured": true,
+    "digitalAssetLinks": "not deployed",
+    "accountDeletionPage": "not deployed"
+  },
+  "tests": {
+    "vitestFocused": 44,
+    "androidPreparation": 8,
+    "typescript": "passed",
+    "productionWebBuild": "passed; Vite 17.26 seconds; existing chunk-size and Node deprecation warnings"
+  },
+  "permissions": [
+    "android.permission.POST_NOTIFICATIONS",
+    "com.xpot.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "deployed": false,
+  "deviceAcceptance": "not run",
+  "gradleBuild": {
+    "result": "passed",
+    "tasksExecuted": 45,
+    "durationSeconds": 73,
+    "heapMb": 768,
+    "workers": 1
+  },
+  "uploaded": false,
+  "artifacts": [
+    {
+      "bytes": 1322663,
+      "sha256": "aa0fca27b7ce9000db9112f60cbc34cde02d994f233cb26eb77971cdeb781751",
+      "path": ".cache/android/project/app/build/outputs/bundle/release/app-release.aab"
+    },
+    {
+      "bytes": 1258755,
+      "sha256": "47c4f164b84e72a4efa17dc620877f18881636fc833c79e2367d8434deeed0c2",
+      "path": ".cache/android/project/app/build/outputs/apk/release/app-release-unsigned.apk"
+    }
+  ],
+  "kind": "local unsigned preparation",
+  "versionCode": "1",
+  "packageId": "com.xpot.app",
+  "signed": false,
+  "bundletool": {
+    "validation": "passed",
+    "version": "1.18.3"
+  },
+  "targetSdk": "36",
+  "date": "2026-12-01"
+}

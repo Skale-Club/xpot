@@ -33,7 +33,7 @@
   </url>
   <url>
     <loc>https://xpot.place/privacy</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/privacy" />
@@ -43,7 +43,7 @@
   </url>
   <url>
     <loc>https://xpot.place/pt/privacy</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/privacy" />
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://xpot.place/es/privacy</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/privacy" />
@@ -90,5 +90,35 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://xpot.place/pt/terms" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xpot.place/es/terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xpot.place/terms" />
+  </url>
+  <url>
+    <loc>https://xpot.place/delete-account</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/delete-account" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://xpot.place/pt/delete-account" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xpot.place/es/delete-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xpot.place/delete-account" />
+  </url>
+  <url>
+    <loc>https://xpot.place/pt/delete-account</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/delete-account" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://xpot.place/pt/delete-account" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xpot.place/es/delete-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xpot.place/delete-account" />
+  </url>
+  <url>
+    <loc>https://xpot.place/es/delete-account</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xpot.place/delete-account" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://xpot.place/pt/delete-account" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xpot.place/es/delete-account" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xpot.place/delete-account" />
   </url>
 </urlset>

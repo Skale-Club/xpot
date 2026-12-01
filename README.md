@@ -23,6 +23,7 @@ New here? Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) first.
 | Doc | What it is |
 |---|---|
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the app is put together: modules and roles, the shell, directories, tables, migrations, tests, deploy |
+| [google-play.md](docs/google-play.md) | Android TWA preparation, release gates, store listing, Data safety and review access |
 | [BACKLOG.md](docs/BACKLOG.md) | Open and closed work items with stable codes (`VND-04`, `MOD-19`), in Portuguese |
 | [UI_KIT.md](docs/UI_KIT.md) | The shared UI kit: colour rules, tokens, components, tone maps and formatters |
 | [UX_OVERHAUL.md](docs/UX_OVERHAUL.md) | The October 2026 UX overhaul: what changed and why, the product decisions taken, the menu tree and how to verify it, in Portuguese |

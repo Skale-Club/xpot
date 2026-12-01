@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useSearchParams } from "wouter";
 import { phonePlaceholderFor } from "@shared/phone";
+import { publicPagePath } from "@shared/seo";
 import {
   Building2,
   Camera,
@@ -12,6 +13,7 @@ import {
   Languages,
   LogOut,
   Save,
+  Trash2,
   User,
   Users,
   type LucideIcon,
@@ -383,9 +385,11 @@ export function XpotSettings() {
   const companies = teams.length ? teams : myOrganizations.slice(0, 1);
   const ownedCompanies = companies.filter((item) => item.membership?.role === "admin");
   const namedCompanies = companies.length > 1;
-  const menu: Array<{ title: string; items: Array<{ id: SettingsSection; icon: LucideIcon }> }> = [
-    { title: t("groupAccount"), items: [{ id: "profile", icon: User }, { id: "signin", icon: KeyRound }, { id: "language", icon: Languages }] },
+  const deleteAccountPath = publicPagePath("delete-account", lang);
+  const menu: Array<{ id: "account" | "company"; title: string; items: Array<{ id: SettingsSection; icon: LucideIcon }> }> = [
+    { id: "account", title: t("groupAccount"), items: [{ id: "profile", icon: User }, { id: "signin", icon: KeyRound }, { id: "language", icon: Languages }] },
     ...(companies.length ? [{
+      id: "company" as const,
       title: tp("sectionTitle"),
       items: [{ id: "company" as const, icon: Building2 }, ...(ownedCompanies.length ? [{ id: "people" as const, icon: Users }] : [])],
     }] : []),
@@ -510,7 +514,7 @@ export function XpotSettings() {
           <nav aria-label={t("title")} className="sticky top-24 space-y-6 px-3" data-testid="settings-menu">
 
             {menu.map((group) => (
-              <div key={group.title}>
+              <div key={group.id}>
                 <p className={`${EYEBROW} mb-2 px-3`}>{group.title}</p>
                 <div className="space-y-1">
                   {group.items.map(({ id, icon: Icon }) => (
@@ -526,6 +530,12 @@ export function XpotSettings() {
                       <span className="truncate">{sectionTitle[id]}</span>
                     </button>
                   ))}
+                  {group.id === "account" && (
+                    <Link href={deleteAccountPath} className="flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10" data-testid="settings-delete-account">
+                      <Trash2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {t("deleteAccount")}
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
@@ -591,7 +601,7 @@ export function XpotSettings() {
         </button>
 
         {menu.map((group) => (
-          <div key={group.title}>
+          <div key={group.id}>
             <p className={`${EYEBROW} mb-2 px-1`}>{group.title}</p>
             <nav aria-label={group.title} className={`divide-y divide-white/[0.06] overflow-hidden rounded-2xl ${GLASS_CLASS}`}>
               {group.items.filter(({ id }) => id !== "profile").map(({ id, icon: Icon }) => (
@@ -610,6 +620,15 @@ export function XpotSettings() {
                   <ChevronRight className="h-4 w-4 shrink-0 text-white/30" />
                 </button>
               ))}
+              {group.id === "account" && (
+                <Link href={deleteAccountPath} className="flex min-h-14 items-center gap-3 px-4 py-3 text-[15px] font-medium text-red-300 transition-colors active:bg-red-500/10" data-testid="settings-delete-account">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-500/10">
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">{t("deleteAccount")}</span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-white/30" aria-hidden="true" />
+                </Link>
+              )}
             </nav>
           </div>
         ))}

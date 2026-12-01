@@ -1,0 +1,17 @@
+{
+  "packageId": "com.xpot.app",
+  "siteOrigin": "https://xpot.place",
+  "manifestPath": "/api/branding/manifest.webmanifest",
+  "appVersionName": "0.1.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 24,
+  "targetSdkVersion": 36,
+  "certificateRoles": {
+    "upload": ["A5:65:33:B3:3B:5F:BF:69:D7:1D:3B:A9:7F:D3:0B:14:DF:AA:B7:10:D1:0B:B5:5C:6F:F2:16:E6:40:F2:91:CC"],
+    "playAppSigning": [
+      "75:20:C9:59:4C:90:B3:41:3D:7A:8D:18:F7:D2:FF:E8:52:FD:58:47:9F:25:A0:FE:45:77:E7:E7:BC:2B:DA:22",
+      "CB:32:B8:34:C3:83:58:68:3E:B5:AC:1D:46:E0:32:EB:76:A2:B9:E1:C3:CD:C0:AF:9B:3D:7A:F7:54:63:78:F4",
+      "00:89:D8:25:DF:AB:14:71:DA:9B:C6:08:51:3D:4F:4E:88:1A:32:E7:97:58:87:2F:D2:87:0B:C6:F4:63:35:24"
+    ]
+  }
+}

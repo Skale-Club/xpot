@@ -1,0 +1,11 @@
+{
+  "title": "Xpot: Field Sales",
+  "shortDescription": "Planifica rutas, registra visitas y ventas y gestiona tus piezas QR y NFC.",
+  "fullDescription": "Organiza tu trabajo de campo con Xpot, la plataforma de ventas y piezas QR/NFC de Skale Club.\n\nPLANIFICA TU DÍA\nOrganiza rutas de prospección, reúne los contactos de las empresas y gestiona el seguimiento con tareas.\n\nREGISTRA CADA VISITA\nConfirma la entrada y salida con ubicación, añade notas y fotos y graba notas de voz. Cuando tu equipo habilita las integraciones, la transcripción y los resúmenes con IA ayudan a convertir tus notas en acciones sugeridas para que las revises. La ubicación se usa mientras la pantalla correspondiente está abierta; Xpot no te rastrea en segundo plano.\n\nSIGUE TUS VENTAS\nRegistra ventas, productos e inventario en consignación y consulta tu trabajo en el panel. Los equipos conectados pueden sincronizar su actividad comercial con su CRM.\n\nGESTIONA TUS PIEZAS QR Y NFC\nControla kits y piezas físicas, asígnalas a empresas y gestiona sus destinos. Las herramientas disponibles dependen de tu rol y los módulos que habilite tu equipo.\n\nXpot está disponible en español, inglés y portugués. Inicia sesión con Google o un código de verificación por teléfono. Las cuentas nuevas requieren aprobación para acceder al espacio de trabajo.\n\nSe necesita conexión a internet para acceder a la cuenta, los mapas y la sincronización. La cámara, el micrófono, la ubicación y las notificaciones se usan en las funciones que eliges. Algunas funciones requieren que tu equipo configure sus integraciones.",
+  "categoryProposal": "BUSINESS",
+  "website": "https://xpot.place",
+  "privacyPolicyUrl": "https://xpot.place/es/privacy",
+  "accountDeletionUrl": "https://xpot.place/es/delete-account",
+  "supportEmail": null,
+  "status": "Draft; verify support mailbox, screenshots, declarations and reviewer access before submission."
+}

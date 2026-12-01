@@ -27,3 +27,13 @@ __pycache__/
 
 # Xpot Desktop launcher, compiled by npm run desktop:installer
 print-pipeline/setup/build/
+
+# Android signing material and generated release artifacts must stay local.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.aab
+*.apk
+android/local.properties
+android/.gradle/

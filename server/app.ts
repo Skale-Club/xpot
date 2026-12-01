@@ -5,6 +5,7 @@ import { legacyHostRedirect } from "./canonicalHost.js";
 import { registerRoutes } from "./routes.js";
 import { apiErrorHandler } from "./errorHandler.js";
 import { assertProductionFileStores } from "./lib/files.js";
+import { createAndroidTwaRouter } from "./androidTwa.js";
 
 declare module "http" {
   interface IncomingMessage {
@@ -48,6 +49,7 @@ export async function createApp(): Promise<{ app: express.Express; httpServer: S
 
   // Before anything else: the legacy domain goes to xpot.place.
   app.use(legacyHostRedirect);
+  app.use(createAndroidTwaRouter());
 
   // PLT-02: 50 MB here was fiction — the serverless platform rejects bodies
   // over 4.5 MB before this middleware runs. Voice notes are encoded at 32 kbps

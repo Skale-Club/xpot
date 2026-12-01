@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1363334,
+      "sha256": "A4C70EAE04D4E7E0E149FFD8A8B1532DB2963FA21E4AF2C28BDD8C055284EA2B",
+      "file": "C:\\Users\\Vanildo\\Dev\\xpot\\.cache\\android\\signed\\app-release.aab"
+    },
+    {
+      "bytes": 1304618,
+      "sha256": "4DC67C48B57DC9CC3B197D813AC621FC8AEC2ADA70B4E99188627EE5BF516AA0",
+      "file": "C:\\Users\\Vanildo\\Dev\\xpot\\.cache\\android\\signed\\app-release.apk"
+    }
+  ],
+  "uploadCertificateSha256": "A5:65:33:B3:3B:5F:BF:69:D7:1D:3B:A9:7F:D3:0B:14:DF:AA:B7:10:D1:0B:B5:5C:6F:F2:16:E6:40:F2:91:CC",
+  "signed": true,
+  "uploaded": false,
+  "packageId": "com.xpot.app",
+  "versionCode": 1,
+  "versionName": "0.1.0"
+}

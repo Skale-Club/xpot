@@ -25,6 +25,12 @@
     "files:shrink": "tsx scripts/shrink-lead-photos.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "android:check": "node android/prepare.mjs check",
+    "android:inputs": "node android/prepare.mjs generate",
+    "android:generate": "node android/generate-project.mjs",
+    "android:test": "node --test android/preparation.test.mjs",
+    "android:check-web": "tsx scripts/check-play-web.ts",
+    "android:store-assets": "node android/store-listing/render-assets.mjs",
     "seo:og": "tsx scripts/generate-og-image.ts"
   },
   "dependencies": {

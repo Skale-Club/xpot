@@ -14,7 +14,7 @@ export type LegalDoc = { title: string; updated: string; intro: string; sections
 
 const privacyEn: LegalDoc = {
   title: "Privacy Policy",
-  updated: "Last updated: November 3, 2026",
+  updated: "Last updated December 1, 2026",
   intro:
     "Xpot (xpot.place) is a field sales app operated by Skale Club (“we”, “us”). This policy explains what we collect from the people who use the app (sales reps, managers and admins), what we keep about the businesses and contacts recorded in it, and what we record when someone scans an Xpot QR or NFC piece.",
   sections: [
@@ -32,7 +32,7 @@ const privacyEn: LegalDoc = {
         { lead: "Visit content", text: "Voice notes you record (we keep the audio), their transcript and the AI summary, photos you add, the visit outcome and your notes." },
         { lead: "Business data you enter", text: "Businesses and their addresses, people at those businesses (name, role, phone, email), products, sales, stock left on consignment, opportunities and tasks." },
         { lead: "QR and NFC scans", text: "When anyone scans an Xpot piece we do not store their IP address. We store the time, the device type, the operating system and browser family, the referring website’s domain, whether it looks like a bot, and an anonymous key that changes every day, used only to count unique visitors. We may store the country." },
-        { lead: "Technical data", text: "A session cookie that keeps you signed in for 30 days and renews while you use the app, and settings saved in your browser (language, last module used, recently opened pieces). We do not use advertising or analytics trackers." },
+        { lead: "Technical data", text: "A session cookie that keeps you signed in for 30 days and renews while you use the app, and settings saved in your browser (language, last module used, recently opened pieces). Error reports may include diagnostic details such as the page, browser or app version, and error stack." },
       ],
     },
     {
@@ -59,17 +59,18 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "Hetzner, through Coolify: hosting and database.",
-            "Supabase: profile pictures and public branding files. Google Identity Platform: phone and Google sign-in, SMS verification and abuse prevention.",
-            "Cloudflare (R2): private storage for business photos and voice notes, and database backups.",
+            "Google Identity Platform handles phone and Google sign-in, SMS verification and abuse prevention.",
+            "Cloudflare R2 stores public files such as profile pictures and branding assets, private files such as business photos and voice notes, and database backups.",
+            "Sentry processes error reports and diagnostics when enabled to help us fix issues.",
             "Twilio: optional team notification messages.",
             "Groq and OpenAI: transcription of voice notes (they receive the audio).",
             "OpenRouter and Google Gemini: summaries and suggested actions (they receive the transcript, the business name and your product list).",
-            "Google Maps Platform: place search and maps (they receive the search text and coordinates).",
+            "Google Maps Platform handles place search and maps and receives search text and coordinates when used. Route previews can also use MapLibre to display OpenStreetMap tiles.",
             "Xphere and GoHighLevel: CRM sync, when your team connects them.",
             "Stuscle store: checking wholesale codes.",
           ],
         },
-        "Some of these providers are in the United States or other countries, so your data may be processed outside the country where you live.",
+        "If you contact Xpot support through WhatsApp, WhatsApp handles the messages you send. Some providers are in the United States or other countries, so your data may be processed outside the country where you live.",
       ],
     },
     {
@@ -89,7 +90,7 @@ const privacyEn: LegalDoc = {
       body: [
         "We keep your data while your account is active and for as long as it is needed for the business relationship. Sign-in codes are deleted after use and sessions expire after 30 days without use.",
         "When you delete a business, a visit or a photo in the app, or record a voice note again, the stored files that belonged to it are deleted too.",
-        "You can ask us to delete your account at any time. We then delete your sign-in details and profile (including your profile picture), your visits with their notes, voice notes, transcripts and photos, your tasks and opportunities, and the businesses you own. We keep sales and consignment records because we need them for accounting: they stay under an anonymous account instead of your name, and a business that has them stays in Xpot without an owner.",
+        "You can ask us to delete your Xpot account at any time using the Delete account link below. That page explains how to submit a request, what we remove and which records we keep for accounting and inventory.",
         "Deleted data can remain in our database backups until those backups are replaced. Data already sent to a CRM your team connected stays there until it is deleted in that CRM.",
       ],
     },
@@ -120,7 +121,7 @@ const privacyEn: LegalDoc = {
 
 const privacyPt: LegalDoc = {
   title: "Política de Privacidade",
-  updated: "Atualizada em 3 de novembro de 2026",
+  updated: "Atualizada em 1º de dezembro de 2026",
   intro:
     "O Xpot (xpot.place) é um app de vendas externas operado pela Skale Club (“nós”). Esta política explica o que coletamos de quem usa o app (vendedores, gestores e administradores), o que guardamos sobre as empresas e os contatos cadastrados nele e o que registramos quando alguém escaneia uma peça QR ou NFC do Xpot.",
   sections: [
@@ -138,7 +139,7 @@ const privacyPt: LegalDoc = {
         { lead: "Conteúdo da visita", text: "As notas de voz que você grava (guardamos o áudio), a transcrição e o resumo feito pela IA, as fotos que você adiciona, o desfecho da visita e suas anotações." },
         { lead: "Dados de negócio que você cadastra", text: "Empresas e endereços, pessoas dessas empresas (nome, cargo, telefone, e-mail), produtos, vendas, estoque deixado em consignação, oportunidades e tarefas." },
         { lead: "Leituras de QR e NFC", text: "Quando alguém escaneia uma peça Xpot, não guardamos o endereço IP. Guardamos o horário, o tipo de aparelho, a família do sistema e do navegador, o domínio do site de origem, se parece um robô e uma chave anônima que muda todo dia, usada só para contar visitantes únicos. Podemos guardar o país." },
-        { lead: "Dados técnicos", text: "Um cookie de sessão que mantém você conectado por 30 dias e se renova enquanto você usa o app, e preferências salvas no navegador (idioma, último módulo usado, peças abertas recentemente). Não usamos rastreadores de publicidade nem de análise." },
+        { lead: "Dados técnicos", text: "Um cookie de sessão que mantém você conectado por 30 dias e se renova enquanto você usa o app, e preferências salvas no navegador (idioma, último módulo usado, peças abertas recentemente). Relatórios de erro podem incluir dados de diagnóstico como a página, a versão do navegador ou do app e o rastreamento do erro." },
       ],
     },
     {
@@ -165,17 +166,18 @@ const privacyPt: LegalDoc = {
         {
           list: [
             "Hetzner, via Coolify: hospedagem e banco de dados.",
-            "Supabase: fotos de perfil e arquivos públicos da marca. Google Identity Platform: acesso por telefone ou Google, verificação por SMS e prevenção de abuso.",
-            "Cloudflare (R2): armazenamento privado das fotos das empresas e das notas de voz, e backups do banco de dados.",
+            "O Google Identity Platform cuida do acesso por telefone ou Google, da verificação por SMS e da prevenção de abuso.",
+            "O Cloudflare R2 armazena arquivos públicos, como fotos de perfil e materiais da marca, arquivos privados, como fotos das empresas e notas de voz, e cópias de segurança do banco de dados.",
+            "Quando ativado, o Sentry processa relatórios de erro e diagnósticos para nos ajudar a corrigir problemas.",
             "Twilio: mensagens opcionais de aviso à equipe.",
             "Groq e OpenAI: transcrição das notas de voz (recebem o áudio).",
             "OpenRouter e Google Gemini: resumos e ações sugeridas (recebem a transcrição, o nome da empresa e sua lista de produtos).",
-            "Google Maps Platform: busca de lugares e mapas (recebe o texto buscado e as coordenadas).",
+            "O Google Maps Platform oferece busca de lugares e mapas e recebe o texto buscado e as coordenadas quando usado. As prévias de rotas também podem usar o MapLibre para exibir imagens de mapa do OpenStreetMap.",
             "Xphere e GoHighLevel: sincronização com o CRM, quando sua equipe os conecta.",
             "Loja Stuscle: verificação dos códigos de atacado.",
           ],
         },
-        "Alguns desses prestadores ficam nos Estados Unidos ou em outros países, então seus dados podem ser tratados fora do país onde você mora.",
+        "Se você falar com o suporte do Xpot pelo WhatsApp, o WhatsApp processa as mensagens que você envia. Alguns prestadores ficam nos Estados Unidos ou em outros países, então seus dados podem ser tratados fora do país onde você mora.",
       ],
     },
     {
@@ -195,7 +197,7 @@ const privacyPt: LegalDoc = {
       body: [
         "Guardamos seus dados enquanto sua conta estiver ativa e pelo tempo necessário para a relação comercial. Os códigos de acesso são apagados depois do uso e as sessões expiram após 30 dias sem uso.",
         "Quando você apaga uma empresa, uma visita ou uma foto no app, ou grava de novo uma nota de voz, os arquivos guardados que pertenciam a ela também são apagados.",
-        "Você pode pedir a qualquer momento que apaguemos sua conta. Nesse caso apagamos seus dados de acesso e seu perfil (incluindo a foto de perfil), suas visitas com as anotações, notas de voz, transcrições e fotos, suas tarefas e oportunidades, e as empresas que são suas. Guardamos os registros de vendas e de consignação porque precisamos deles para a contabilidade: eles ficam ligados a uma conta anônima, e não ao seu nome, e uma empresa que os tenha continua no Xpot sem responsável.",
+        "Você pode pedir a exclusão da sua conta Xpot a qualquer momento pelo link Excluir conta abaixo. Essa página explica como enviar o pedido, o que excluímos e quais registros mantemos para contabilidade e estoque.",
         "Dados apagados podem continuar nos backups do banco de dados até esses backups serem substituídos. O que já foi enviado a um CRM conectado pela sua equipe fica lá até ser apagado nesse CRM.",
       ],
     },
@@ -226,7 +228,7 @@ const privacyPt: LegalDoc = {
 
 const privacyEs: LegalDoc = {
   title: "Política de Privacidad",
-  updated: "Actualizada el 3 de noviembre de 2026",
+  updated: "Actualizada el 1 de diciembre de 2026",
   intro:
     "Xpot (xpot.place) es una app de ventas en la calle operada por Skale Club (“nosotros”). Esta política explica qué recopilamos de quienes usan la app (vendedores, gerentes y administradores), qué guardamos sobre las empresas y los contactos registrados en ella y qué registramos cuando alguien escanea una pieza QR o NFC de Xpot.",
   sections: [
@@ -244,7 +246,7 @@ const privacyEs: LegalDoc = {
         { lead: "Contenido de la visita", text: "Las notas de voz que grabas (guardamos el audio), su transcripción y el resumen de la IA, las fotos que agregas, el resultado de la visita y tus notas." },
         { lead: "Datos de negocio que registras", text: "Empresas y sus direcciones, personas de esas empresas (nombre, cargo, teléfono, correo), productos, ventas, stock dejado en consignación, oportunidades y tareas." },
         { lead: "Lecturas de QR y NFC", text: "Cuando alguien escanea una pieza Xpot no guardamos su dirección IP. Guardamos la hora, el tipo de dispositivo, la familia del sistema operativo y del navegador, el dominio del sitio de origen, si parece un robot y una clave anónima que cambia cada día, usada solo para contar visitantes únicos. Podemos guardar el país." },
-        { lead: "Datos técnicos", text: "Una cookie de sesión que te mantiene conectado 30 días y se renueva mientras usas la app, y preferencias guardadas en tu navegador (idioma, último módulo usado, piezas abiertas recientemente). No usamos rastreadores de publicidad ni de analítica." },
+        { lead: "Datos técnicos", text: "Una cookie de sesión que te mantiene conectado 30 días y se renueva mientras usas la app, y preferencias guardadas en tu navegador (idioma, último módulo usado, piezas abiertas recientemente). Los informes de errores pueden incluir datos de diagnóstico como la página, la versión del navegador o de la app y el rastro del error." },
       ],
     },
     {
@@ -271,17 +273,18 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "Hetzner, a través de Coolify: alojamiento y base de datos.",
-            "Supabase: fotos de perfil y archivos públicos de marca. Google Identity Platform: acceso por teléfono o Google, verificación SMS y prevención de abuso.",
-            "Cloudflare (R2): almacenamiento privado de las fotos de las empresas y de las notas de voz, y copias de seguridad de la base de datos.",
+            "Google Identity Platform se encarga del acceso por teléfono o Google, la verificación por SMS y la prevención de abusos.",
+            "Cloudflare R2 almacena archivos públicos, como fotos de perfil y material de marca, archivos privados, como fotos de empresas y notas de voz, y copias de seguridad de la base de datos.",
+            "Cuando está habilitado, Sentry procesa informes de errores y diagnósticos para ayudarnos a resolver problemas.",
             "Twilio: mensajes opcionales de aviso al equipo.",
             "Groq y OpenAI: transcripción de las notas de voz (reciben el audio).",
             "OpenRouter y Google Gemini: resúmenes y acciones sugeridas (reciben la transcripción, el nombre de la empresa y tu lista de productos).",
-            "Google Maps Platform: búsqueda de lugares y mapas (recibe el texto buscado y las coordenadas).",
+            "Google Maps Platform ofrece búsquedas de lugares y mapas y recibe el texto de búsqueda y las coordenadas cuando se usa. Las vistas previas de rutas también pueden usar MapLibre para mostrar imágenes de mapas de OpenStreetMap.",
             "Xphere y GoHighLevel: sincronización con el CRM, cuando tu equipo los conecta.",
             "Tienda Stuscle: verificación de los códigos mayoristas.",
           ],
         },
-        "Algunos de estos proveedores están en Estados Unidos o en otros países, así que tus datos pueden tratarse fuera del país donde vives.",
+        "Si contactas con el soporte de Xpot por WhatsApp, WhatsApp procesa los mensajes que envías. Algunos proveedores están en Estados Unidos o en otros países, por lo que tus datos pueden procesarse fuera del país donde vives.",
       ],
     },
     {
@@ -301,7 +304,7 @@ const privacyEs: LegalDoc = {
       body: [
         "Guardamos tus datos mientras tu cuenta esté activa y el tiempo necesario para la relación comercial. Los códigos de acceso se borran después de usarse y las sesiones vencen tras 30 días sin uso.",
         "Cuando borras una empresa, una visita o una foto en la app, o vuelves a grabar una nota de voz, también se borran los archivos guardados que le pertenecían.",
-        "Puedes pedirnos en cualquier momento que borremos tu cuenta. Entonces borramos tus datos de acceso y tu perfil (incluida la foto de perfil), tus visitas con sus notas, notas de voz, transcripciones y fotos, tus tareas y oportunidades, y las empresas que son tuyas. Conservamos los registros de ventas y de consignación porque los necesitamos para la contabilidad: quedan asociados a una cuenta anónima, no a tu nombre, y una empresa que los tenga sigue en Xpot sin responsable.",
+        "Puedes solicitar la eliminación de tu cuenta de Xpot en cualquier momento usando el enlace Eliminar cuenta al pie de esta página. Allí se explica cómo enviar la solicitud, qué eliminamos y qué registros conservamos para la contabilidad y el inventario.",
         "Los datos borrados pueden seguir en las copias de seguridad de la base de datos hasta que esas copias se reemplacen. Lo que ya se envió a un CRM conectado por tu equipo queda allí hasta que se borre en ese CRM.",
       ],
     },
