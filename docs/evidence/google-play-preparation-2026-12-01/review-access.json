@@ -1,0 +1,157 @@
+{
+  "externalCatalogSkipped": false,
+  "featureResults": [
+    {
+      "feature": "dashboard",
+      "status": 200
+    },
+    {
+      "feature": "customerDetail55",
+      "status": 200
+    },
+    {
+      "feature": "customerDetail56",
+      "status": 200
+    },
+    {
+      "feature": "customerContacts",
+      "status": 200
+    },
+    {
+      "feature": "visitHistory",
+      "status": 200
+    },
+    {
+      "feature": "visitActions",
+      "status": 200
+    },
+    {
+      "feature": "routeHistory",
+      "status": 200
+    },
+    {
+      "feature": "prospectingHistory",
+      "status": 200
+    },
+    {
+      "feature": "tasks",
+      "status": 200
+    },
+    {
+      "feature": "opportunities",
+      "status": 200
+    },
+    {
+      "feature": "sales",
+      "status": 200
+    },
+    {
+      "feature": "salesSummary",
+      "status": 200
+    },
+    {
+      "feature": "consignments",
+      "status": 200
+    },
+    {
+      "feature": "salesProducts",
+      "status": 200
+    },
+    {
+      "feature": "customerOrders",
+      "status": 200
+    },
+    {
+      "feature": "orderCatalog",
+      "status": 200
+    },
+    {
+      "feature": "tagsDashboard",
+      "status": 200
+    },
+    {
+      "feature": "pieceDetail",
+      "status": 200
+    },
+    {
+      "feature": "pieceAnalytics",
+      "status": 200
+    },
+    {
+      "feature": "pieceActivity",
+      "status": 200
+    },
+    {
+      "feature": "directNfcHistory",
+      "status": 200
+    },
+    {
+      "feature": "physicalCatalog",
+      "status": 200,
+      "catalogStatus": "ok",
+      "productCount": 30
+    },
+    {
+      "feature": "physicalShowcase",
+      "status": 200
+    }
+  ],
+  "academyAvailable": false,
+  "testedAt": "2026-12-02T01:40:17.504Z",
+  "commit": "4d44e1b913b4e6e9c4a60c25cc96b8dc9f8e4b23",
+  "checks": [
+    "exactRuntimeCommit",
+    "separateProviderConfiguration",
+    "publicConfigExcludesIdentity",
+    "normalGoogleProviderLogin",
+    "primaryLoginRejectsReviewAudience",
+    "reviewTokenExchange",
+    "secureSessionCookie",
+    "nonAdminReviewer",
+    "soleSyntheticOrganization",
+    "bothMobileModules",
+    "onlySyntheticCustomers",
+    "onlySyntheticPieces",
+    "adminAccessDenied",
+    "credentialLinkingUnavailable",
+    "credentialLinkMutationDenied",
+    "readAccess:dashboard",
+    "readAccess:customerDetail55",
+    "readAccess:customerDetail56",
+    "readAccess:customerContacts",
+    "readAccess:visitHistory",
+    "readAccess:visitActions",
+    "readAccess:routeHistory",
+    "readAccess:prospectingHistory",
+    "readAccess:tasks",
+    "readAccess:opportunities",
+    "readAccess:sales",
+    "readAccess:salesSummary",
+    "readAccess:consignments",
+    "readAccess:salesProducts",
+    "readAccess:customerOrders",
+    "readAccess:orderCatalog",
+    "readAccess:tagsDashboard",
+    "readAccess:pieceDetail",
+    "readAccess:pieceAnalytics",
+    "readAccess:pieceActivity",
+    "readAccess:directNfcHistory",
+    "readAccess:physicalCatalog",
+    "readAccess:physicalShowcase",
+    "academyAvailability"
+  ],
+  "passed": true,
+  "organizationId": 4,
+  "repId": 4,
+  "customerCount": 2,
+  "pieceCount": 2,
+  "plaintextSecretsPrinted": false,
+  "browserSignIn": {
+    "verified": true,
+    "launch": "https://xpot.place/",
+    "method": "Google Play review sign-in",
+    "result": "Visits Home",
+    "scope": "ordinary representative; both modules"
+  },
+  "catalogUiVerification": "Pending deployment and visible readback"
+}

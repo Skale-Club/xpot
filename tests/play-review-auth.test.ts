@@ -26,12 +26,14 @@ import { registerGoogleLoginRoutes } from '../server/auth/googleLogin.js';
 import { verifyGoogleIdentity } from '../server/auth/googleIdentity.js';
 import { registerPhoneAuthRoutes, startSession } from '../server/auth/phoneAuth.js';
 import { registerPlayReviewAuthRoutes, requirePlayReviewSession } from '../server/auth/playReviewAuth.js';
+import { createAuthRouter } from '../server/routes/xpot/auth.js';
 
 const primaryProject = 'test-primary-project';
 const reviewProject = 'test-review-project';
 const subject = 'test-review-identity';
 const email = 'play-review@example.test';
 const userId = '11111111-2222-4333-8444-555555555555';
+const ordinaryUserId = 'ordinary-catalog-user';
 const origin = 'https://xpot.example.test';
 const routes = new Map<string, RequestHandler[]>();
 let ipSequence = 0;
@@ -52,6 +54,8 @@ beforeAll(async () => {
   await query(`INSERT INTO organization_memberships (organization_id,rep_id,role) VALUES ($1,$2,'member')`, [organizationId, repId]);
   await query(`INSERT INTO auth_google_identities (project_id,subject,user_id,provider,email) VALUES ($1,$2,$3,'password',$4)`,
     [reviewProject, subject, userId, email]);
+  await query(`INSERT INTO users (id,is_admin) VALUES ($1,false)`, [ordinaryUserId]);
+  await query(`INSERT INTO sales_reps (user_id,display_name,role,is_active) VALUES ($1,'Regular rep','rep',true)`, [ordinaryUserId]);
 
   const app = Object.fromEntries(['GET', 'POST', 'PUT', 'DELETE'].map(method => [
     method.toLowerCase(), (path: string, ...handlers: RequestHandler[]) => routes.set(`${method} ${path}`, handlers),
@@ -60,6 +64,11 @@ beforeAll(async () => {
   registerGoogleLoginRoutes(app);
   registerPlayReviewAuthRoutes(app);
   registerAccountLinkRoutes(app);
+  const authRouter = createAuthRouter();
+  const meRoute = authRouter.stack.find(layer => layer.route?.path === '/me' && layer.route.methods.get);
+  if (!meRoute) throw new Error('Missing GET /me route');
+  app.get('/api/xpot/me', ...authRouter.stack.filter(layer => !layer.route).map(layer => layer.handle),
+    ...meRoute.route.stack.map((layer: { handle: RequestHandler }) => layer.handle));
   app.get('/test/session', (req, res) => {
     const session = req.session as typeof req.session & { userId?: string; isAdmin?: boolean; applicant?: unknown; marker?: boolean };
     const previousMarker = session.marker === true;
@@ -161,6 +170,24 @@ async function counts() {
 }
 
 describe('dedicated Play review identity', () => {
+  it('advertises catalog mode only after the review session has passed the central guard', async () => {
+    const anonymous = testClient();
+    expect((await anonymous('GET', '/api/xpot/me')).status).toBe(401);
+    const ordinary = testClient({ userId: ordinaryUserId });
+    expect(await ordinary('GET', '/api/xpot/me', { reviewCatalogMode: true })).toMatchObject({
+      status: 200, body: { reviewCatalogMode: false },
+    });
+
+    const review = testClient();
+    expect((await review('POST', '/api/auth/play-review', { idToken: await token() })).status).toBe(200);
+    const me = await review('GET', '/api/xpot/me');
+    expect(me).toMatchObject({ status: 200, body: { reviewCatalogMode: true } });
+    expect(me.body).not.toHaveProperty('playReview');
+    expect(JSON.stringify(me.body)).not.toContain(subject);
+    vi.stubEnv('PLAY_REVIEW_AUTH_ENABLED', 'false');
+    expect(await review('GET', '/api/xpot/me')).toMatchObject({ status: 401, body: { code: 'unauthorized' } });
+  });
+
   it('only discloses public Firebase config and fails closed for disabled or shared configuration', async () => {
     const client = testClient();
     const config = await client('GET', '/api/auth/phone/config');

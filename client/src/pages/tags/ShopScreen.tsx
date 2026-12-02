@@ -71,7 +71,7 @@ const COLOR_DOTS: Record<string, string> = { white: "#ffffff", black: "#000000" 
  * cart. Add to cart opens the product's wholesale page on Stuscle with that variant and pack already in the cart, so the
  * same choices are selected there. Every product is its own line and its own bulk.
  */
-function ProductCard({ product, currency }: { product: TagShopProduct; currency: string }) {
+function ProductCard({ product, currency, canPurchase }: { product: TagShopProduct; currency: string; canPurchase: boolean }) {
   const t = useT(tagsMessages);
   const first = shopDefaultVariant(product);
   const [variantId, setVariantId] = useState(first.id);
@@ -81,7 +81,6 @@ function ProductCard({ product, currency }: { product: TagShopProduct; currency:
   const sold = variant.packs.length > 0;
   const totals = shopTotals(variant, quantity);
   const money = (cents: number) => formatMoney(cents, currency);
-  const link = shopLinkWithQuantity(variant, totals.quantity, t.lang);
   // A variant sold in packs only takes a pack's size: changing variant keeps the pack when it has one like it, else its smallest.
   const pick = (next: TagShopVariant) => {
     setVariantId(next.id);
@@ -146,7 +145,7 @@ function ProductCard({ product, currency }: { product: TagShopProduct; currency:
             })}
           </div>
         </div>
-      ) : (
+      ) : canPurchase ? (
         <label className="flex flex-col gap-1 text-sm text-white/80">
           {t("shopQuantity")}
           <input
@@ -161,7 +160,7 @@ function ProductCard({ product, currency }: { product: TagShopProduct; currency:
             data-testid="shop-quantity"
           />
         </label>
-      )}
+      ) : null}
 
       <div className="flex flex-col gap-y-1 text-white" data-testid="shop-total">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -175,18 +174,20 @@ function ProductCard({ product, currency }: { product: TagShopProduct; currency:
         </p>
       </div>
 
-      <Button asChild variant="brand" accent="tags" size="lg" className="mt-auto h-14 w-full rounded-full text-base">
-        <a href={link} target="_blank" rel="noopener noreferrer" data-testid="shop-add">
-          <ShoppingCart />
-          {t("shopAddToCart")}
-        </a>
-      </Button>
+      {canPurchase && (
+        <Button asChild variant="brand" accent="tags" size="lg" className="mt-auto h-14 w-full rounded-full text-base">
+          <a href={shopLinkWithQuantity(variant, totals.quantity, t.lang)} target="_blank" rel="noopener noreferrer" data-testid="shop-add">
+            <ShoppingCart />
+            {t("shopAddToCart")}
+          </a>
+        </Button>
+      )}
     </li>
   );
 }
 
 /** A row of products that scrolls sideways: swipe on a phone, or the arrows beside the title shift it a screen to the left or right. */
-function Carousel({ title, testId, products, currency }: { title: string; testId: string; products: TagShopProduct[]; currency: string }) {
+function Carousel({ title, testId, products, currency, canPurchase }: { title: string; testId: string; products: TagShopProduct[]; currency: string; canPurchase: boolean }) {
   const t = useT(tagsMessages);
   const row = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
@@ -215,14 +216,14 @@ function Carousel({ title, testId, products, currency }: { title: string; testId
       </div>
       <ul ref={row} onScroll={measure} className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="shop-carousel-row">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} currency={currency} />
+          <ProductCard key={product.id} product={product} currency={currency} canPurchase={canPurchase} />
         ))}
       </ul>
     </section>
   );
 }
 
-function ShopCard({ item }: { item: TagShowcaseView }) {
+function ShopCard({ item, canPurchase }: { item: TagShowcaseView; canPurchase: boolean }) {
   const t = useT(tagsMessages);
   const kit = item.kind === "kit";
   const addsToCart = showcaseAddsToCart(item);
@@ -254,13 +255,15 @@ function ShopCard({ item }: { item: TagShowcaseView }) {
               <span className="font-semibold text-white">{t("shopReferencePrice", { price: formatMoney(item.referencePriceCents, item.currency) })}</span>
             </p>
           )}
-          <Button asChild variant="brand" accent="tags" size="lg" className="w-full">
-            <a href={item.url} target="_blank" rel="noopener noreferrer" data-testid="shop-open" data-adds-to-cart={addsToCart}>
-              {addsToCart ? <ShoppingCart /> : null}
-              {addsToCart ? t("shopAddToCart") : t("shopSeeInStore")}
-              {addsToCart ? null : <ExternalLink />}
-            </a>
-          </Button>
+          {canPurchase && (
+            <Button asChild variant="brand" accent="tags" size="lg" className="w-full">
+              <a href={item.url} target="_blank" rel="noopener noreferrer" data-testid="shop-open" data-adds-to-cart={addsToCart}>
+                {addsToCart ? <ShoppingCart /> : null}
+                {addsToCart ? t("shopAddToCart") : t("shopSeeInStore")}
+                {addsToCart ? null : <ExternalLink />}
+              </a>
+            </Button>
+          )}
         </div>
       </div>
     </li>
@@ -274,24 +277,28 @@ export default function ShopScreen() {
   // A partner makes its own pieces: no buying for it (shared/profiles.ts, "buyPieces"). Until /me loads, the shop stays.
   const profile = profileOfMe(me);
   const buying = !profile || can(profile, "buyPieces");
-  // Whose partner distributes its own pieces has no store to buy from: ask first, so the catalogue is never fetched or shown for them.
-  const wholesale = useWholesale(buying);
-  const partner = wholesale.data && wholesale.data.code === null && wholesale.data.url === null ? wholesale.data.partner ?? null : null;
-  const storeKnown = !buying || wholesale.isFetched;
+  const reviewCatalogMode = me?.reviewCatalogMode === true;
+  const canPurchase = buying && !reviewCatalogMode;
+  // Reviewers already have sample pieces. Other resellers still follow their organization's distribution.
+  const wholesale = useWholesale(Boolean(me) && canPurchase);
+  const partner = !reviewCatalogMode && wholesale.data && wholesale.data.code === null && wholesale.data.url === null
+    ? wholesale.data.partner ?? null : null;
+  const storeKnown = !canPurchase || wholesale.isFetched;
+  const canBrowse = reviewCatalogMode || (canPurchase && storeKnown && !partner);
   const catalog = useQuery({
     queryKey: ["/api/xpot/tags/shop-catalog"],
     queryFn: () => tagsGet<TagShopCatalog>("/api/xpot/tags/shop-catalog"),
     staleTime: 60_000,
-    enabled: buying && storeKnown && !partner,
+    enabled: canBrowse,
   });
   const entries = useQuery({
     // The entries' words come in the reader's language where the admin wrote them (shared/tagShowcase.ts showcaseInLanguage).
     queryKey: ["/api/xpot/tags/showcase", t.lang],
     queryFn: () => tagsGet<TagShowcaseView[]>(`/api/xpot/tags/showcase?lang=${t.lang}`),
     staleTime: 60_000,
-    enabled: buying && storeKnown && !partner,
+    enabled: canBrowse,
   });
-  if (!buying) return <div className="space-y-5" data-testid="tags-shop"><EmptyState tone="tags" icon={ShoppingBag} title={t("shopProducerTitle")} hint={t("shopProducerHint")} /></div>;
+  if (!buying && !reviewCatalogMode) return <div className="space-y-5" data-testid="tags-shop"><EmptyState tone="tags" icon={ShoppingBag} title={t("shopProducerTitle")} hint={t("shopProducerHint")} /></div>;
   if (partner) {
     // A member of a team gets pieces from the team (it hands them out); the partner is who the team orders from.
     const company = profile === "member" ? firstStepsOf(me).company : null;
@@ -317,7 +324,7 @@ export default function ShopScreen() {
   return (
     <div className="space-y-5" data-testid="tags-shop">
       <div className="lg:hidden"><TopBar title={t("navShop")} /></div>
-      <p className="text-sm text-white/60">{t("shopIntro")}</p>
+      <p className="text-sm text-white/60">{t(reviewCatalogMode ? "shopReviewIntro" : "shopIntro")}</p>
 
       {failed && !count ? (
         <ErrorState
@@ -330,12 +337,12 @@ export default function ShopScreen() {
         <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-y-10" data-testid="shop-all">
           {sections.map(({ key, title }) => {
             const inSection = products.filter((p) => shopSectionOf(p) === key);
-            return inSection.length > 0 ? <Carousel key={key} title={title} testId={`shop-section-${key}`} products={inSection} currency={currency} /> : null;
+            return inSection.length > 0 ? <Carousel key={key} title={title} testId={`shop-section-${key}`} products={inSection} currency={currency} canPurchase={canPurchase} /> : null;
           })}
           {kits.length > 0 && (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {kits.map((item) => (
-                <ShopCard key={item.id} item={item} />
+                <ShopCard key={item.id} item={item} canPurchase={canPurchase} />
               ))}
             </ul>
           )}
@@ -349,7 +356,7 @@ export default function ShopScreen() {
         />
       )}
 
-      <WholesaleCard />
+      {canPurchase && <WholesaleCard />}
     </div>
   );
 }
