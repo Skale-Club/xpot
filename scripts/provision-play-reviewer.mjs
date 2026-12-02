@@ -8,10 +8,10 @@ const appId = 'fbsmztf61l9bk8p0vdhq2uhr';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
   node scripts/provision-play-reviewer.mjs [--plan]
-  node scripts/provision-play-reviewer.mjs --inspect --project skaleclub --subject <verified-uid> --phone <fictional-e164>
-  node scripts/provision-play-reviewer.mjs --apply --project skaleclub --subject <verified-uid> --phone <fictional-e164>
+  node scripts/provision-play-reviewer.mjs --inspect --project xpot-play-review-4a3137 --subject <verified-uid> --email play-review@xpot.place
+  node scripts/provision-play-reviewer.mjs --apply --project xpot-play-review-4a3137 --subject <verified-uid> --email play-review@xpot.place
 
-Verify the phone and signed Firebase UID belong to the dedicated reviewer before applying.
+Verify the isolated Firebase project, signed UID and verified email belong to the dedicated reviewer before applying.
 The operator accepts neither passwords nor verification codes.`;
 
 export function parseArgs(args) {
@@ -21,20 +21,20 @@ export function parseArgs(args) {
   const values = new Map();
   for (let i = 0; i < pairs.length; i += 2) {
     const [key, value] = [pairs[i], pairs[i + 1]];
-    if (!['--project', '--subject', '--phone'].includes(key) || values.has(key)) throw new Error('invalid_arguments');
+    if (!['--project', '--subject', '--email'].includes(key) || values.has(key)) throw new Error('invalid_arguments');
     values.set(key, value);
   }
   const project = values.get('--project');
   const subject = values.get('--subject');
-  const phone = values.get('--phone');
-  if (project !== 'skaleclub' || !/^[a-zA-Z0-9_-]{20,128}$/.test(subject) || !/^\+165055501\d{2}$/.test(phone)) {
+  const email = values.get('--email');
+  if (project !== 'xpot-play-review-4a3137' || !/^[a-zA-Z0-9_-]{20,128}$/.test(subject) || email !== 'play-review@xpot.place') {
     throw new Error('invalid_reviewer_identity');
   }
-  return { mode: mode.slice(2), project, subject, phone };
+  return { mode: mode.slice(2), project, subject, email };
 }
 
 /** This function is also sent over stdin to Node in the running production container. */
-export async function provisionPlayReviewer(db, { mode, project, subject, phone }) {
+export async function provisionPlayReviewer(db, { mode, project, subject, email }) {
   const slug = 'xpot-play-review';
   const name = 'Xpot Play Review';
   const fixtureSource = 'play-review-demo';
@@ -51,12 +51,11 @@ export async function provisionPlayReviewer(db, { mode, project, subject, phone 
     assert(company, 'unexpected_database');
     const [organization] = await query(`SELECT id, name, is_active, distribution, prints_own_pieces
       FROM organizations WHERE slug=$1`, [slug]);
-    const identities = await query(`SELECT project_id, user_id, provider, email IS NULL AS email_clear
+    const identities = await query(`SELECT project_id, user_id, provider, email
       FROM auth_google_identities WHERE subject=$1 LIMIT 2`, [subject]);
-    const [phoneUse] = await query(`SELECT EXISTS (SELECT 1 FROM users WHERE phone=$1)
-      OR EXISTS (SELECT 1 FROM sales_reps WHERE phone=$1)
-      OR EXISTS (SELECT 1 FROM lead_customer_contacts WHERE phone=$1) AS found`, [phone]);
-    assert(!phoneUse.found, 'phone_already_in_use');
+    const [emailUse] = await query(`SELECT EXISTS (SELECT 1 FROM users WHERE lower(email)=$1)
+      OR EXISTS (SELECT 1 FROM sales_reps WHERE lower(email)=$1) AS found`, [email]);
+    assert(!emailUse.found, 'email_already_in_use');
     if (!organization && !identities.length) {
       assert((await query(`SELECT 1 FROM sales_products
         WHERE sku='stand-small' AND is_active AND kind='physical'`)).length === 1, 'demo_product_unavailable');
@@ -64,8 +63,8 @@ export async function provisionPlayReviewer(db, { mode, project, subject, phone 
     }
 
     const [identity] = identities;
-    assert(organization && identities.length === 1 && identity.project_id === project && identity.provider === 'phone'
-      && identity.email_clear, 'identity_or_organization_conflict');
+    assert(organization && identities.length === 1 && identity.project_id === project && identity.provider === 'password'
+      && identity.email === email, 'identity_or_organization_conflict');
     assert(organization.name === name && organization.is_active && organization.distribution === 'own'
       && !organization.prints_own_pieces, 'organization_policy_changed');
 
@@ -141,8 +140,8 @@ export async function provisionPlayReviewer(db, { mode, project, subject, phone 
       VALUES ($1,$2,true,'own',false) RETURNING id`, [name, slug]);
     const userId = crypto.randomUUID();
     await query("INSERT INTO users (id, first_name, last_name, is_admin) VALUES ($1,'Play','Reviewer',false)", [userId]);
-    await query(`INSERT INTO auth_google_identities (project_id,subject,user_id,provider)
-      VALUES ($1,$2,$3,'phone')`, [project, subject, userId]);
+    await query(`INSERT INTO auth_google_identities (project_id,subject,user_id,provider,email)
+      VALUES ($1,$2,$3,'password',$4)`, [project, subject, userId, email]);
     const [rep] = await query(`INSERT INTO sales_reps (user_id,display_name,role,is_active,modules,cost_policy,cost_policy_configured_at)
       VALUES ($1,'Play Reviewer','rep',true,ARRAY['visits','tags'],'zero',now()) RETURNING id`, [userId]);
     await query(`INSERT INTO organization_memberships (organization_id,rep_id,role,is_active)
@@ -192,7 +191,7 @@ export async function provisionPlayReviewer(db, { mode, project, subject, phone 
     throw error;
   }
   // Confirm committed state from a separate read-only snapshot.
-  const readback = await provisionPlayReviewer(db, { mode: 'inspect', project, subject, phone });
+  const readback = await provisionPlayReviewer(db, { mode: 'inspect', project, subject, email });
   assert(readback.state === 'present', 'committed_readback_failed');
   return { ...readback, created };
 }
@@ -205,9 +204,10 @@ const input = ${JSON.stringify(input)};
 const provision = ${provisionPlayReviewer.toString()};
 const deadline = setTimeout(() => process.exit(124), 32000);
 (async () => {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (process.env.NODE_ENV !== 'production' || process.env.GOOGLE_AUTH_ENABLED !== 'true' ||
-      process.env.GOOGLE_AUTH_PROJECT_ID !== input.project || !databaseUrl) {
+      process.env.GOOGLE_AUTH_PROJECT_ID !== 'skaleclub' ||
+      (process.env.PLAY_REVIEW_AUTH_PROJECT_ID && process.env.PLAY_REVIEW_AUTH_PROJECT_ID !== input.project) || !databaseUrl) {
     return { error: 'unexpected_runtime' };
   }
   const db = new Client({ connectionString: databaseUrl, connectionTimeoutMillis: 5000, query_timeout: 7500 });

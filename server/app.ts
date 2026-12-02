@@ -82,6 +82,8 @@ export async function createApp(): Promise<{ app: express.Express; httpServer: S
   registerPhoneAuthRoutes(app);
   const { registerGoogleLoginRoutes } = await import("./auth/googleLogin.js");
   registerGoogleLoginRoutes(app);
+  const { registerPlayReviewAuthRoutes } = await import("./auth/playReviewAuth.js");
+  registerPlayReviewAuthRoutes(app);
   const { registerAccountLinkRoutes } = await import("./auth/accountLinks.js");
   registerAccountLinkRoutes(app);
 

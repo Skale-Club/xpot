@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { parseArgs, provisionPlayReviewer } from '../scripts/provision-play-reviewer.mjs';
 
-const identity = { project: 'skaleclub', subject: 'synthetic-test-review-uid-2026', phone: '+16505550187' };
+const identity = { project: 'xpot-play-review-4a3137', subject: 'synthetic-test-review-uid-2026', email: 'play-review@xpot.place' };
 const fixtureModes = Object.freeze({ inspect: 'inspect', apply: 'apply' });
 
 describe('Xpot Play review operator', () => {
@@ -20,12 +20,12 @@ describe('Xpot Play review operator', () => {
 
   afterAll(async () => { await db.close(); });
 
-  it('plans offline by default and requires a fictional phone and the pinned project', () => {
+  it('plans offline by default and requires the dedicated email and isolated project', () => {
     expect(parseArgs([])).toEqual({ mode: 'plan' });
-    const args = ['--inspect', '--project', identity.project, '--subject', identity.subject, '--phone', identity.phone];
+    const args = ['--inspect', '--project', identity.project, '--subject', identity.subject, '--email', identity.email];
     expect(parseArgs(args)).toEqual({ mode: 'inspect', ...identity });
     expect(() => parseArgs(args.map(value => value === identity.project ? 'other-project' : value))).toThrow('invalid_reviewer_identity');
-    expect(() => parseArgs(args.map(value => value === identity.phone ? '+16505550287' : value))).toThrow('invalid_reviewer_identity');
+    expect(() => parseArgs(args.map(value => value === identity.email ? 'other@xpot.place' : value))).toThrow('invalid_reviewer_identity');
     expect(() => parseArgs([...args, '--code', '000000'])).toThrow('invalid_arguments');
   });
 
@@ -51,7 +51,7 @@ describe('Xpot Play review operator', () => {
     expect(first.visitIds).toHaveLength(2);
     expect(first.pieces).toHaveLength(2);
     expect(JSON.stringify(first)).not.toContain(identity.subject);
-    expect(JSON.stringify(first)).not.toContain(identity.phone);
+    expect(JSON.stringify(first)).not.toContain(identity.email);
     expect(await provisionPlayReviewer(db, input)).toEqual({ ...first, created: false });
     expect(await provisionPlayReviewer(db, { ...input, mode: fixtureModes.apply })).toEqual({ ...first, created: false });
 
@@ -66,10 +66,10 @@ describe('Xpot Play review operator', () => {
     expect(membership.rows).toEqual([{ role: 'admin' }]);
     await db.query('UPDATE organization_memberships SET role=$1 WHERE rep_id=$2', ['member', first.repId]);
 
-    await db.query('INSERT INTO users (id,phone) VALUES ($1,$2)', ['existing-phone-owner', identity.phone]);
+    await db.query('INSERT INTO users (id,email) VALUES ($1,$2)', ['existing-email-owner', identity.email]);
     await expect(provisionPlayReviewer(db, { ...input, mode: fixtureModes.apply }))
-      .rejects.toMatchObject({ reviewerCode: 'phone_already_in_use' });
-    const phoneOwner = await db.query('SELECT id FROM users WHERE phone=$1', [identity.phone]);
-    expect(phoneOwner.rows).toEqual([{ id: 'existing-phone-owner' }]);
+      .rejects.toMatchObject({ reviewerCode: 'email_already_in_use' });
+    const emailOwner = await db.query('SELECT id FROM users WHERE email=$1', [identity.email]);
+    expect(emailOwner.rows).toEqual([{ id: 'existing-email-owner' }]);
   });
 });

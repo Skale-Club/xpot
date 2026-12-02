@@ -1,14 +1,12 @@
-import type { Express, Request } from 'express';
+import type { Express } from 'express';
 import { eq, sql } from 'drizzle-orm';
 import { db } from '../db.js';
 import { users } from '#shared/schema.js';
 import { normalizeIpKey, rateLimit } from '../tags/rateLimit.js';
 import { googleAuthConfig, verifyGoogleIdentity } from './googleIdentity.js';
-import { bindGoogleIdentities, userIdForGoogleIdentity, type IdentityBinding } from './googleIdentityStore.js';
-import { accessOf, findUserByPhone, rememberApplicant, startSession } from './phoneAuth.js';
+import { bindGoogleIdentities, isPlayReviewerLocalUser, userIdForGoogleIdentity, type IdentityBinding } from './googleIdentityStore.js';
+import { accessOf, findUserByPhone, regenerateSession, rememberApplicant, startSession } from './phoneAuth.js';
 import { isSameAuthOrigin } from './sameOrigin.js';
-
-function newSession(req: Request) { return new Promise<void>((resolve, reject) => req.session.regenerate(error => error ? reject(error) : resolve())); }
 
 async function findAccount(binding: IdentityBinding, phone?: string) {
   const linkedId = await userIdForGoogleIdentity(binding);
@@ -50,13 +48,14 @@ export function registerGoogleLoginRoutes(app: Express) {
       const user = await findAccount(binding, identity.phone);
       if (!user) {
         // A new person: phone or Google alone opens the application.
-        await newSession(req);
+        await regenerateSession(req);
         await rememberApplicant(req, { phone: identity.phone, email: identity.email, name: identity.name }, [binding]);
         return res.json({ status: 'new' });
       }
+      if (await isPlayReviewerLocalUser(user.id)) return res.status(401).json({ code: 'invalid_token' });
       await bindGoogleIdentities([binding], user.id);
       const status = await accessOf(user);
-      await newSession(req);
+      await regenerateSession(req);
       if (status === 'active') await startSession(req, user);
       if (status === 'new') await rememberApplicant(req, { phone: user.phone ?? identity.phone, email: identity.email, name: identity.name }, [binding]);
       // Pending/blocked users do not receive an authenticated application session.

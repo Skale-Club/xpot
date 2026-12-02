@@ -27,7 +27,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "2. What we collect",
       body: [
-        { lead: "Account", text: "Your phone number, name, and, if you give them, your email and profile photo. Google Identity Platform verifies the SMS code used to sign in; Xpot does not store that code. If you sign in with Google, we receive your name and email from Google." },
+        { lead: "Account", text: "Your phone number, name, and, if you give them, your email and profile photo. Google Identity Platform verifies the SMS code used to sign in; Xpot does not store that code. If you sign in with Google, we receive your name and email from Google. Restricted review accounts can use email and password verified by Google's authentication service; Xpot does not store those passwords." },
         { lead: "Location", text: "When you check in or out of a visit we record your GPS position, its accuracy and the distance to the business. While the Check-in screen is open, the app follows your position to validate the visit and draw the map; it is sent to our server to draw the map and is not stored between check-in and check-out. The app does not follow your location when that screen is closed, and on a computer it does not ask for location." },
         { lead: "Visit content", text: "Voice notes you record (we keep the audio), their transcript and the AI summary, photos you add, the visit outcome and your notes." },
         { lead: "Business data you enter", text: "Businesses and their addresses, people at those businesses (name, role, phone, email), products, sales, stock left on consignment, opportunities and tasks." },
@@ -59,7 +59,7 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "Hetzner, through Coolify: hosting and database.",
-            "Google Identity Platform handles phone and Google sign-in, SMS verification and abuse prevention.",
+            "Google Identity Platform handles phone, Google and restricted review-account sign-in, SMS verification and abuse prevention.",
             "Cloudflare R2 stores public files such as profile pictures and branding assets, private files such as business photos and voice notes, and database backups.",
             "Sentry processes error reports and diagnostics when enabled to help us fix issues.",
             "Twilio: optional team notification messages.",
@@ -135,7 +135,7 @@ const privacyPt: LegalDoc = {
     {
       heading: "2. O que coletamos",
       body: [
-        { lead: "Conta", text: "Seu número de celular, seu nome e, se você informar, seu e-mail e sua foto de perfil. O Google Identity Platform verifica o código SMS usado para entrar; o Xpot não guarda esse código. Se você entrar com o Google, recebemos dele seu nome e e-mail." },
+        { lead: "Conta", text: "Seu número de celular, seu nome e, se você informar, seu e-mail e sua foto de perfil. O Google Identity Platform verifica o código SMS usado para entrar; o Xpot não guarda esse código. Se você entrar com o Google, recebemos dele seu nome e e-mail. Contas de revisão restritas podem usar e-mail e senha verificados pelo serviço de autenticação do Google; o Xpot não armazena essas senhas." },
         { lead: "Localização", text: "No check-in e no check-out registramos sua posição de GPS, a precisão e a distância até a empresa. Com a tela de Check-in aberta, o app acompanha sua posição para validar a visita e desenhar o mapa; ela é enviada ao nosso servidor para desenhar o mapa e não é guardada entre o check-in e o check-out. O app não acompanha sua localização com essa tela fechada e, no computador, não pede localização." },
         { lead: "Conteúdo da visita", text: "As notas de voz que você grava (guardamos o áudio), a transcrição e o resumo feito pela IA, as fotos que você adiciona, o desfecho da visita e suas anotações." },
         { lead: "Dados de negócio que você cadastra", text: "Empresas e endereços, pessoas dessas empresas (nome, cargo, telefone, e-mail), produtos, vendas, estoque deixado em consignação, oportunidades e tarefas." },
@@ -167,7 +167,7 @@ const privacyPt: LegalDoc = {
         {
           list: [
             "Hetzner, via Coolify: hospedagem e banco de dados.",
-            "O Google Identity Platform cuida do acesso por telefone ou Google, da verificação por SMS e da prevenção de abuso.",
+            "O Google Identity Platform cuida do acesso por telefone, Google e contas de revisão restritas, da verificação por SMS e da prevenção de abuso.",
             "O Cloudflare R2 armazena arquivos públicos, como fotos de perfil e materiais da marca, arquivos privados, como fotos das empresas e notas de voz, e cópias de segurança do banco de dados.",
             "Quando ativado, o Sentry processa relatórios de erro e diagnósticos para nos ajudar a corrigir problemas.",
             "Twilio: mensagens opcionais de aviso à equipe.",
@@ -243,7 +243,7 @@ const privacyEs: LegalDoc = {
     {
       heading: "2. Qué recopilamos",
       body: [
-        { lead: "Cuenta", text: "Tu número de teléfono, tu nombre y, si los das, tu correo y tu foto de perfil. Google Identity Platform verifica el código SMS para entrar; Xpot no guarda ese código. Si entras con Google, recibimos de Google tu nombre y tu correo." },
+        { lead: "Cuenta", text: "Tu número de teléfono, tu nombre y, si los das, tu correo y tu foto de perfil. Google Identity Platform verifica el código SMS para entrar; Xpot no guarda ese código. Si entras con Google, recibimos de Google tu nombre y tu correo. Las cuentas de revisión restringidas pueden usar correo y contraseña verificados por el servicio de autenticación de Google; Xpot no almacena esas contraseñas." },
         { lead: "Ubicación", text: "En el check-in y el check-out registramos tu posición GPS, su precisión y la distancia a la empresa. Con la pantalla de Check-in abierta, la app sigue tu posición para validar la visita y dibujar el mapa; se envía a nuestro servidor para dibujar el mapa y no se guarda entre el check-in y el check-out. La app no sigue tu ubicación con esa pantalla cerrada y, en una computadora, no pide la ubicación." },
         { lead: "Contenido de la visita", text: "Las notas de voz que grabas (guardamos el audio), su transcripción y el resumen de la IA, las fotos que agregas, el resultado de la visita y tus notas." },
         { lead: "Datos de negocio que registras", text: "Empresas y sus direcciones, personas de esas empresas (nombre, cargo, teléfono, correo), productos, ventas, stock dejado en consignación, oportunidades y tareas." },
@@ -275,7 +275,7 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "Hetzner, a través de Coolify: alojamiento y base de datos.",
-            "Google Identity Platform se encarga del acceso por teléfono o Google, la verificación por SMS y la prevención de abusos.",
+            "Google Identity Platform se encarga del acceso por teléfono, Google y cuentas de revisión restringidas, la verificación por SMS y la prevención de abusos.",
             "Cloudflare R2 almacena archivos públicos, como fotos de perfil y material de marca, archivos privados, como fotos de empresas y notas de voz, y copias de seguridad de la base de datos.",
             "Cuando está habilitado, Sentry procesa informes de errores y diagnósticos para ayudarnos a resolver problemas.",
             "Twilio: mensajes opcionales de aviso al equipo.",

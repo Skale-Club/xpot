@@ -5,7 +5,7 @@ import { salesReps, users } from '#shared/schema.js';
 import { normalizeIpKey, rateLimit } from '../tags/rateLimit.js';
 import { isAuthenticated } from './supabaseAuth.js';
 import { googleAuthConfig, verifyGoogleIdentity } from './googleIdentity.js';
-import { bindGoogleIdentities, googleAccountsOf, IdentityLinkedElsewhereError, unlinkGoogleAccounts } from './googleIdentityStore.js';
+import { bindGoogleIdentities, googleAccountsOf, IdentityLinkedElsewhereError, isPlayReviewerLocalUser, unlinkGoogleAccounts } from './googleIdentityStore.js';
 import { isSameAuthOrigin } from './sameOrigin.js';
 
 // Settings → Sign-in: a signed-in person adds the way in they don't have yet
@@ -19,6 +19,7 @@ async function currentUser(req: Request) {
 }
 
 async function methodsOf(userId: string, phone: string | null) {
+  if (await isPlayReviewerLocalUser(userId)) return { phone: null, google: [], canLink: false };
   return { phone, google: await googleAccountsOf(userId), canLink: googleAuthConfig().enabled };
 }
 
@@ -44,6 +45,9 @@ export function registerAccountLinkRoutes(app: Express) {
   app.post('/api/auth/sign-in-methods', isAuthenticated, async (req, res) => {
     try {
       if (!guard(req, res)) return;
+      const user = await currentUser(req);
+      if (!user) return res.status(401).json({ message: 'Unauthorized' });
+      if (req.session.playReview || await isPlayReviewerLocalUser(user.id)) return res.status(403).json({ code: 'review_identity_managed' });
       const config = googleAuthConfig();
       if (!config.enabled) return res.status(503).json({ code: 'auth_unavailable' });
       const token = req.body?.idToken;
@@ -51,8 +55,6 @@ export function registerAccountLinkRoutes(app: Express) {
       let identity;
       try { identity = await verifyGoogleIdentity(token); }
       catch { return res.status(401).json({ code: 'invalid_token' }); }
-      const user = await currentUser(req);
-      if (!user) return res.status(401).json({ message: 'Unauthorized' });
       const binding = { projectId: config.projectId!, uid: identity.uid, provider: identity.provider, email: identity.email };
 
       if (identity.provider === 'google.com') {
@@ -88,6 +90,7 @@ export function registerAccountLinkRoutes(app: Express) {
       if (!guard(req, res)) return;
       const user = await currentUser(req);
       if (!user) return res.status(401).json({ message: 'Unauthorized' });
+      if (req.session.playReview || await isPlayReviewerLocalUser(user.id)) return res.status(403).json({ code: 'review_identity_managed' });
       // Never leave an account with no way in.
       if (!user.phone) return res.status(409).json({ code: 'last_method' });
       await unlinkGoogleAccounts(user.id);

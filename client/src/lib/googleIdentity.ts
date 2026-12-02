@@ -1,6 +1,7 @@
 import type { Auth, ConfirmationResult, RecaptchaVerifier } from 'firebase/auth';
 
-export interface GoogleLoginConfig { enabled: boolean; projectId: string; apiKey: string; authDomain: string; googleClientId: string }
+export interface FirebaseWebConfig { projectId: string; apiKey: string; authDomain: string }
+export interface GoogleLoginConfig extends FirebaseWebConfig { enabled: boolean; googleClientId: string }
 let auth: Auth | undefined;
 let initializing: Promise<Auth> | undefined;
 let confirmation: { phone: string; result: ConfirmationResult } | undefined;
@@ -51,6 +52,24 @@ export async function confirmGooglePhoneCode(phone: string, code: string) {
 export async function signInGoogleAlternative(config: GoogleLoginConfig) {
   const [instance, sdk] = await Promise.all([prepareGoogleIdentity(config), import('firebase/auth')]);
   return (await sdk.signInWithPopup(instance, new sdk.GoogleAuthProvider())).user.getIdToken();
+}
+
+export async function withPlayReviewerToken<T>(
+  config: FirebaseWebConfig,
+  email: string,
+  password: string,
+  exchange: (idToken: string) => Promise<T>,
+): Promise<T> {
+  const [appSdk, sdk] = await Promise.all([import('firebase/app'), import('firebase/auth')]);
+  const app = appSdk.initializeApp(config, 'xpot-play-review-auth');
+  const reviewAuth = sdk.initializeAuth(app, { persistence: sdk.inMemoryPersistence });
+  try {
+    const { user } = await sdk.signInWithEmailAndPassword(reviewAuth, email, password);
+    return await exchange(await user.getIdToken());
+  } finally {
+    // The Express cookie owns the application session after the token exchange.
+    await sdk.signOut(reviewAuth).catch(() => {});
+  }
 }
 
 export async function signOutGoogleIdentity() {
