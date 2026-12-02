@@ -97,8 +97,8 @@
     }
   ],
   "academyAvailable": false,
-  "testedAt": "2026-12-02T01:40:17.504Z",
-  "commit": "4d44e1b913b4e6e9c4a60c25cc96b8dc9f8e4b23",
+  "testedAt": "2026-12-02T01:55:38.324Z",
+  "commit": "709370dcfbf01afd0fbd36799067da34c7749bb8",
   "checks": [
     "exactRuntimeCommit",
     "separateProviderConfiguration",
@@ -109,6 +109,7 @@
     "secureSessionCookie",
     "nonAdminReviewer",
     "soleSyntheticOrganization",
+    "authenticatedCatalogOnlyCapability",
     "bothMobileModules",
     "onlySyntheticCustomers",
     "onlySyntheticPieces",
@@ -138,6 +139,9 @@
     "readAccess:directNfcHistory",
     "readAccess:physicalCatalog",
     "readAccess:physicalShowcase",
+    "noWholesaleCodeOrStoreAccess",
+    "externalCheckoutDeniedBeforeTicket",
+    "physicalCatalogContainsProducts",
     "academyAvailability"
   ],
   "passed": true,
@@ -146,12 +150,18 @@
   "customerCount": 2,
   "pieceCount": 2,
   "plaintextSecretsPrinted": false,
-  "browserSignIn": {
-    "verified": true,
-    "launch": "https://xpot.place/",
-    "method": "Google Play review sign-in",
-    "result": "Visits Home",
-    "scope": "ordinary representative; both modules"
-  },
-  "catalogUiVerification": "Pending deployment and visible readback"
+  "browserUi": {
+    "signIn": true,
+    "customers": 2,
+    "completedVisits": 2,
+    "taskForm": true,
+    "saleForm": true,
+    "routePlanning": true,
+    "pieces": 2,
+    "pieceSetupAndNfcControls": true,
+    "settingsAndDeleteAccount": true,
+    "catalogProducts": 30,
+    "purchaseLinks": 0,
+    "realAndroidInstall": false
+  }
 }

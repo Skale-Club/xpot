@@ -1,6 +1,6 @@
 # Xpot on Google Play
 
-Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewrap/TWA pattern. The owner authorized completion through publication and confirmed the store title **Xpot: Field Sales**. Version `0.1.0` (code `1`) is active in internal testing for the owner account. The same bundle is saved in an unsubmitted production draft targeting Brazil and the United States.
+Preparation started December 1, 2026, using the Xtimator and SimulaGol Bubblewrap/TWA pattern. The owner authorized completion through publication and confirmed the store title **Xpot: Field Sales**. Version `0.1.0` (code `1`) is active in internal testing for the owner account. The same bundle and 13 associated changes were submitted for production review targeting Brazil and the United States. On December 1 at 21:01 EST, Publishing overview showed **Changes in review**, with Google automated pre-review checks still running.
 
 ## Release identity and status
 
@@ -27,6 +27,8 @@ The owner requested this process for all future owned apps, with code/API-first 
 The current target baseline is Android 16/API 36 for new submissions. Recheck at submission time: [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en-en).
 
 ## Verification on December 1
+
+- Final runtime `709370dcfbf01afd0fbd36799067da34c7749bb8` passed [dev CI 46789370590](https://github.com/Skale-Club/xpot/actions/runs/46789370590), [main CI 46790028346](https://github.com/Skale-Club/xpot/actions/runs/46790028346), and [deploy 46790473280](https://github.com/Skale-Club/xpot/actions/runs/46790473280). Exact public SHA, all Android web checks, 43 live review checks and eight negative inbound-authentication probes passed. Browser verification covered clean sign-in, two customers, two completed visits, task/sale forms, route planning, two pieces and NFC controls, Settings/deletion, and all 30 catalog products without purchase links. [Review access evidence](evidence/google-play-preparation-2026-12-01/review-access.json) · [Submission receipt](evidence/google-play-preparation-2026-12-01/submission.json).
 
 - Follow-up release `0658fbef966f564d5cbe9165cdd14307a4d1bd46` explicitly identifies Telegram's completed-application data in all three privacy policies. The 17 targeted legal/SEO tests, [dev CI 46755146466](https://github.com/Skale-Club/xpot/actions/runs/46755146466), [main CI 46755943887](https://github.com/Skale-Club/xpot/actions/runs/46755943887), and [deploy 46756566040](https://github.com/Skale-Club/xpot/actions/runs/46756566040) passed. Public `/api/version` matches that exact SHA; all public Android web checks passed again and browser readback confirmed the Telegram disclosure in EN/PT/ES.
 - Commit `931b213ddd663dc0ab9f2b4d0c4ba9ec7ad976af` reached `main` and `dev`. CI and deployment succeeded. The deployment verified the exact release SHA through public readiness. [CI run 46743560497](https://github.com/Skale-Club/xpot/actions/runs/46743560497) · [Deploy run 46744345060](https://github.com/Skale-Club/xpot/actions/runs/46744345060).
@@ -69,7 +71,7 @@ Reference: [Google account deletion requirements](https://support.google.com/goo
 
 ## Data safety draft
 
-Play Console Preview shows all 19 selected data types and their completed usage answers. The form was saved as a draft. Play Console requires the reviewer sign-in details and target-audience form before final save. The draft declares encryption in transit, account creation using OAuth or username with other authentication, the public account-deletion URL, and no separate partial-data-deletion option.
+Play Console Preview shows all 19 selected data types and their completed usage answers. The initial draft was finalized after saving review sign-in details and the adult target audience. The saved form declares encryption in transit, account creation using OAuth or username with other authentication, the public account-deletion URL, and no separate partial-data-deletion option.
 
 | Data in the draft | Why it exists / code evidence |
 | --- | --- |
@@ -105,7 +107,7 @@ The wrapper uses Chrome for camera, audio, file selection and foreground web geo
 
 The owner canceled the manual consumer-Google-account setup and requested code-first provisioning. The owner subsequently authorized the official Firebase CLI administration consent. Approval review rejected creating the reviewer in shared `skaleclub`, so the reviewer instead uses the separate project `xpot-play-review-4a3137`, with its own token audience, on the free Spark plan. Public signup and user deletion are disabled there; no billing account was attached. Its dedicated email/password identity passed normal provider login and signed-JWT verification. The password is generated and protected outside Git; it is never stored in Xpot or durable records.
 
-The isolated `xpot-play-review` organization has one ordinary representative/member, two fictional customers, two completed visits and two demonstration stands. Its own-distribution mode closes the real wholesale checkout. No real user or customer data was copied. Eight runtime settings were saved only for this Xpot application; preview copies keep the feature disabled and omit production review identifiers. The `/api/auth/play-review` implementation was deployed at `4d44e1b913b4e6e9c4a60c25cc96b8dc9f8e4b23`; exact version readback, 39 live authentication/feature checks and a clean-session browser login passed. The remaining catalog UI capability is prepared for the next deployment, followed by final Play App access verification. Phone and Google sign-in keep their existing primary project.
+The isolated `xpot-play-review` organization has one ordinary representative/member, two fictional customers, two completed visits and two demonstration stands. Its own-distribution mode closes the real wholesale checkout. No real user or customer data was copied. Eight runtime settings were saved only for this Xpot application; preview copies keep the feature disabled and omit production review identifiers. The `/api/auth/play-review` implementation was deployed at `4d44e1b913b4e6e9c4a60c25cc96b8dc9f8e4b23`; exact version readback, 39 live authentication/feature checks and a clean-session browser login passed. The catalog capability was then deployed at `709370dcfbf01afd0fbd36799067da34c7749bb8`; all 43 final checks and the visible 30-product catalog passed. App access was saved and read back with the generated credential and 483-character English directions. Optional feedback testing on Google/trusted-partner devices was left disabled. Phone and Google sign-in keep their existing primary project.
 
 The authenticated `/api/xpot/me` response now exposes a catalog-only capability only after the existing central review-session guard passes. The reviewer can browse the normal physical catalog and published kit previews while wholesale code/ticket generation, external checkout and cart actions remain unavailable. EN/PT/ES text explains that two sample pieces are already supplied. Ordinary buyers and partner distribution retain their existing behavior. Ten independently rerun changed tests and 47 worker catalog/auth tests passed, along with TypeScript. The owner expressly authorized the existing wholesale secret to its documented destination `https://api.stuscle.com/xpot/wholesale-catalog` solely for reading products/prices; the exact configured HTTPS destination and owner repository contract were independently checked.
 
@@ -115,7 +117,7 @@ Reviewer JWTs must match the isolated project, exact UID, verified email and pas
 
 Reference: [Google's sign-in details requirements](https://support.google.com/googleplay/android-developer/answer/15748846).
 
-Play Console has saved the privacy policy. The saved Ads, Advertising ID, and Government app answers are **No**, and both the Health features and Financial features answers are **None**. Target audience and Data safety remain the expected outstanding quick checks after saving Advertising ID.
+Play Console has saved the privacy policy. The saved Ads, Advertising ID, and Government app answers are **No**, and both the Health features and Financial features answers are **None**. Target audience is saved as **18 and over**. Data safety was finalized for all 19 types. All App content gates were cleared before submission.
 
 The **Business** category and store contact details (`support@xpot.place` and `https://xpot.place`) are published in Play Console. The saved English listing contains five 525×933 JPEGs captured from the running local app with the existing Ana demo account and fictional data in a 540×960 viewport. They cover Visits home, Sales, Customers, Tags home, and Pieces. Only the feature graphic carries the AI-assisted label. [Phone screenshots](../android/store-listing/screenshots).
 
@@ -127,13 +129,16 @@ The owner explicitly approved applying the **Xpot internal testers** list. Play 
 
 The production draft reuses the signed App Bundle from the library (version `0.1.0`, code `1`, min SDK 24, target SDK 36, Play delivery size 716 KB). Release notes are saved for EN-US, PT-BR, and ES-419. Publishing overview showed 11 pending changes after saving the draft. Brazil and the United States were saved and read back as the two targeted countries.
 
-Before submitting the production draft, complete the remaining checks.
+## Submitted state and remaining acceptance checks
 
-- Verify the Play-installed build, including origin trust, reviewer sign-in, and physical-device acceptance. `adb devices -l` showed no connected devices at handoff.
-- Deploy and verify the catalog-only review capability, then finalize the accurate App access declaration and remaining Console gates.
-- Complete App access and target audience, then finalize the Data safety draft. Check for any other incomplete Play Console declarations.
-- Complete the owner's portable signing-key backup and verify support operations with a disposable deletion request.
+Publishing overview accepted **13 changes** for review for production `0.1.0` (code `1`), Brazil and the United States, on December 1 at 21:01 EST. The observed heading was **Changes in review**; automated checks were still running, so neither human-review completion nor public availability is claimed. Managed publishing remains off. The submitted changes include the release, countries, three listings, rating, privacy, ads, target audience, Data safety, health, trader status and Business category. Sign-in instructions, Advertising ID, government and financial declarations are also saved for review. [Play Console](https://play.google.com/console/u/0/developers/9003252933054961379/app/4975931536316650085/publishing).
 
-The account identifier and old Google-login instructions were prepared in Play Console's unsaved Sign in details editor. Its password remains empty and its full-access attestation unchecked until the app identity, approval and access are verified. Replace those instructions to match the actual completed login method. The owner does not need to choose or type a password for supported code/API operations; the generated secret must stay protected and any actual tool restriction must be handled explicitly.
+- Follow Google automatic checks and subsequent review to publication if that later endpoint is requested; preserve the reviewer identity, fixtures and restricted credential.
+- Play-installed origin trust and physical-device acceptance remain unverified: no Android device was connected. GPS/NFC hardware behavior is not claimed from browser/API tests.
+- Complete portable signing-key recovery and a disposable support-assisted deletion request. Existing mail delivery/authentication and the public deletion path passed their recorded checks.
+
+The owner does not need to choose or type a reviewer password for supported code/API operations. The existing DPAPI credential was transferred using ephemeral RSA-OAEP encryption and decrypted only in the browser-control runtime for the legitimate app login and restricted Play field. No plaintext secret was logged or committed. The system clipboard used by an earlier transfer attempt was explicitly cleared through a local browser button. The reusable release skill now records this browser-only method, isolated authentication and full ordinary-feature coverage.
 
 The initial 16:30 estimate moved to the manual handoff at approximately 17:15 local time after two browser file-dialog/export stalls and the additional privacy disclosure release. The local development server was stopped, with no process listening on port 2110. No CSV export was confirmed; persisted Data safety answers were verified by reopening the form instead. Documentation-only commits may follow the runtime SHA without another website deployment.
+
+The final submission was observed at 21:01 EST after isolated Firebase provisioning, the catalog coverage correction, two gated website releases and intermittent browser-helper failures. The final 21:05 estimate was met for submission; documentation followed.
