@@ -38,6 +38,7 @@ import { LANG_LABELS, useI18n, useT } from "@/i18n";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
 import { commonMessages } from "@/i18n/messages/common";
 import { settingsMessages } from "@/i18n/messages/settings";
+import { DocumentationLink } from "@/components/xpot/DocumentationLink";
 import { navIaMessages } from "@/i18n/messages/navIa";
 import { shellMessages } from "@/i18n/messages/shell";
 import { SignOutConfirm } from "@/components/xpot/SignOutConfirm";
@@ -453,6 +454,7 @@ export function XpotSettings() {
                 {t("saveProfile")}
               </Button>
             </FormFooter>
+            <DocumentationLink className="inline-flex min-h-11 items-center text-sm text-white/65 underline underline-offset-4 transition-colors hover:text-white" />
           </Section>
         );
 

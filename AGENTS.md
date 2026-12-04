@@ -22,6 +22,10 @@ This app's history (what it does, how each part was built, decisions and release
 Journal records are in English. No secrets.
 <!-- /journal-protocol -->
 
+## Public documentation
+
+Every product update updates the public release notes in English, Portuguese and Spanish. Update affected guides in the same change, verify them against the release, publish the documentation alongside the app, and record it in the Journal. See the [documentation release process](docs/documentation-release.md).
+
 <!-- universal-rules:v1 -->
 ## Universal rules (read first)
 

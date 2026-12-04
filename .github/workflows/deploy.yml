@@ -10,6 +10,8 @@ name: Deploy to Coolify
 #   1. Secret   COOLIFY_TOKEN     = the Coolify API token.
 #   2. Variable COOLIFY_APP_UUID  = the Xpot app's Coolify resource uuid.
 #   3. Variable XPOT_PUBLIC_URL   = public origin, e.g. https://xpot.place
+#   4. Variables DOCUMENTATION_PAGES_PROJECT and CLOUDFLARE_ACCOUNT_ID
+#   5. Secret DOCUMENTATION_CLOUDFLARE_TOKEN for the Pages upload
 # Until both variables exist the job only prints a notice, so pushes to main do
 # not go red before the Coolify app is created.
 #
@@ -38,7 +40,12 @@ permissions:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    if: >-
+      github.repository == 'Skale-Club/xpot' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -56,6 +63,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Skip if not configured, or if main moved past the CI-validated commit
         id: guard
@@ -80,6 +89,30 @@ jobs:
           fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
           echo "sha=${main_sha}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        if: steps.guard.outputs.skip == 'false'
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Check public release notes
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          DEPLOY_SHA: ${{ steps.guard.outputs.sha }}
+          DOCUMENTATION_PAGES_PROJECT: ${{ vars.DOCUMENTATION_PAGES_PROJECT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DOCUMENTATION_CLOUDFLARE_TOKEN }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$DEPLOY_SHA"
+          node scripts/release-documentation.mjs check
+
+      - name: Build documentation for the release
+        if: steps.guard.outputs.skip == 'false'
+        working-directory: docs/documentation
+        env:
+          DEPLOY_SHA: ${{ steps.guard.outputs.sha }}
+        run: npm ci && npm run build
 
       - name: Notify deployment started
         if: steps.guard.outputs.skip == 'false'
@@ -138,6 +171,25 @@ jobs:
         env:
           EXPECTED_SHA: ${{ steps.guard.outputs.sha }}
         run: python3 scripts/ops/telegram-ops.py verify
+
+      - name: Publish documentation for the verified release
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          DEPLOY_SHA: ${{ steps.guard.outputs.sha }}
+          DOCUMENTATION_PAGES_PROJECT: ${{ vars.DOCUMENTATION_PAGES_PROJECT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.DOCUMENTATION_CLOUDFLARE_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          npx --yes wrangler@4.171.0 pages deploy docs/documentation/.vitepress/dist \
+            --project-name "$DOCUMENTATION_PAGES_PROJECT" --branch main \
+            --commit-hash "$DEPLOY_SHA" --commit-dirty=false
+
+      - name: Verify the public documentation release
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          DEPLOY_SHA: ${{ steps.guard.outputs.sha }}
+        run: node scripts/release-documentation.mjs verify
 
       - name: Notify deployment outcome
         if: always() && steps.guard.outputs.skip != 'true'

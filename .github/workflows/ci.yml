@@ -16,6 +16,26 @@ permissions:
   contents: read
 
 jobs:
+  documentation:
+    name: Build public documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+        working-directory: docs/documentation
+      - run: npm run build
+        working-directory: docs/documentation
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+      - run: node --test scripts/release-documentation.test.mjs
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
