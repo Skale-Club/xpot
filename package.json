@@ -31,7 +31,14 @@
     "android:test": "node --test android/preparation.test.mjs",
     "android:check-web": "tsx scripts/check-play-web.ts",
     "android:store-assets": "node android/store-listing/render-assets.mjs",
-    "seo:og": "tsx scripts/generate-og-image.ts"
+    "seo:og": "tsx scripts/generate-og-image.ts",
+    "ui:explorer": "node ui-explorer/server.mjs",
+    "ui:explorer:open": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/open-ui-explorer.ps1",
+    "ui:explorer:test": "node --test ui-explorer/workspace.test.mjs ui-explorer/thumbnails.test.mjs ui-explorer/server.test.mjs",
+    "ui:explorer:check": "node ui-explorer/typecheck.mjs",
+    "ui:explorer:build": "node ui-explorer/build.mjs",
+    "ui:explorer:verify": "node ui-explorer/verify-browser.mjs",
+    "ui:explorer:fixtures": "node ui-explorer/verify-fixtures.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",

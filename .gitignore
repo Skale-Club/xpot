@@ -38,3 +38,7 @@ print-pipeline/setup/build/
 *.apk
 android/local.properties
 android/.gradle/
+
+# Local interface workbench and source backups
+/.local/ui-explorer/
+/.worktrees/
