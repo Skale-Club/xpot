@@ -1,4 +1,7 @@
-import { prepareGoogleIdentity, sendGooglePhoneCode, confirmGooglePhoneCode, signInGoogleAlternative, cancelGooglePhoneChallenge, googlePhoneError, type GoogleLoginConfig } from '@/lib/googleIdentity';
+import {
+  prepareGoogleIdentity, sendGooglePhoneCode, confirmGooglePhoneCode, signInGoogleAlternative, cancelGooglePhoneChallenge,
+  googlePhoneError, withPlayReviewerToken, type FirebaseWebConfig, type GoogleLoginConfig,
+} from '@/lib/googleIdentity';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
@@ -18,7 +21,7 @@ import { phoneCountryCodeFromIso, phoneCountryCodeFromLocales } from "@shared/ph
 // works on its own. Only an approved rep gets in; a new number or Google
 // account completes a saved, one-question-at-a-time application.
 
-type Step = "phone" | "code" | "application" | "pending" | "blocked";
+type Step = "phone" | "code" | "application" | "pending" | "blocked" | "play-review";
 // name, email, location, vehicle, kit, active seller
 const APPLICATION_STEPS = 6;
 type ErrorKey = keyof typeof signinMessages.en;
@@ -44,7 +47,14 @@ async function post<T>(url: string, body: unknown): Promise<{ ok: boolean; data:
 
 export function PhoneSignIn({ onSignedIn }: { onSignedIn: () => void | Promise<unknown> }) {
   const t = useT(signinMessages);
-  const { data: config } = useQuery<{ smsLive: boolean; supportWhatsapp: string | null; countryIso: string | null; provider?: string; google?: GoogleLoginConfig }>({
+  const { data: config } = useQuery<{
+    smsLive: boolean;
+    supportWhatsapp: string | null;
+    countryIso: string | null;
+    provider?: string;
+    google?: GoogleLoginConfig;
+    playReview?: FirebaseWebConfig;
+  }>({
     queryKey: ["/api/auth/phone/config"],
     staleTime: Infinity,
   });
@@ -220,6 +230,32 @@ export function PhoneSignIn({ onSignedIn }: { onSignedIn: () => void | Promise<u
     finally { pending.current = false; setBusy(false); }
   };
 
+  const submitPlayReview = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (pending.current || !config?.playReview) return;
+    const email = new FormData(e.currentTarget).get("email");
+    const passwordField = e.currentTarget.elements.namedItem("password");
+    if (typeof email !== "string" || !(passwordField instanceof HTMLInputElement) || !passwordField.value) return;
+    const password = passwordField.value;
+    passwordField.value = "";
+    setError("");
+    pending.current = true;
+    setBusy(true);
+    try {
+      const { ok, data } = await withPlayReviewerToken(config.playReview, email.trim(), password, (idToken) =>
+        post<{ status: "active" }>("/api/auth/play-review", { idToken }));
+      if (ok && data.status === "active") await onSignedIn();
+      else if (data.code === "rate_limited") showError(data);
+      else setError(t("playReviewFailed"));
+    } catch (error) {
+      if (googlePhoneError(error) === "rate_limited") showError({ code: "rate_limited" });
+      else setError(t("playReviewFailed"));
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  };
+
   const onCode = (value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 6);
     setCode(digits);
@@ -309,6 +345,28 @@ export function PhoneSignIn({ onSignedIn }: { onSignedIn: () => void | Promise<u
       <InlineAlert tone="error">{error}</InlineAlert>
     </div>
   );
+
+  if (step === "play-review") {
+    return (
+      <form onSubmit={(e) => void submitPlayReview(e)} className="space-y-4" data-testid="signin-play-review">
+        <button type="button" disabled={busy} onClick={() => { setError(""); setStep("phone"); }} className="flex min-h-11 items-center gap-2 text-sm text-white/60 hover:text-white">
+          <ArrowLeft className="h-4 w-4" />
+          {t("backToStart")}
+        </button>
+        <h3 className="text-lg font-bold text-white">{t("playReviewSignIn")}</h3>
+        {errorBox}
+        <div className="space-y-2">
+          <label htmlFor="play-review-email" className="block text-sm font-medium text-white/80">{t("playReviewEmail")}</label>
+          <input id="play-review-email" name="email" type="email" autoComplete="username" autoCapitalize="none" maxLength={254} required autoFocus className={FIELD} />
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="play-review-password" className="block text-sm font-medium text-white/80">{t("playReviewPassword")}</label>
+          <input id="play-review-password" name="password" type="password" autoComplete="current-password" required className={FIELD} />
+        </div>
+        <Button type="submit" variant="brand" size="lg" className="w-full" loading={busy}>{t("playReviewSubmit")}</Button>
+      </form>
+    );
+  }
 
   if (step === "pending" || step === "blocked") {
     return (
@@ -484,6 +542,12 @@ export function PhoneSignIn({ onSignedIn }: { onSignedIn: () => void | Promise<u
             {t('continueGoogle')}
           </Button>
         </>}
+        {config?.playReview && (
+          <Button type="button" variant="ghost" className="w-full" disabled={busy}
+            onClick={() => { setError(""); setStep("play-review"); }} data-testid="button-play-review-signin">
+            {t("playReviewSignIn")}
+          </Button>
+        )}
       </form>
   );
 }

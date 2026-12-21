@@ -2,6 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from "express"
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../../db.js";
+import { organizationIdForRep } from "../../organizations/service.js";
 import { storage } from "../../storage.js";
 import { salesTasks, type SalesRep } from "#shared/schema.js";
 import { accessDenial } from "./middleware.js";
@@ -43,6 +44,7 @@ export function createInboundRouter() {
 
     let sent = 0;
     let skipped = 0;
+    let organizationId: number | undefined;
     for (const l of leads) {
       const name = typeof l?.name === "string" && l.name.trim() ? l.name.trim() : null;
       const xphereId = typeof l?.xphereId === "string" ? l.xphereId : null;
@@ -60,7 +62,9 @@ export function createInboundRouter() {
           continue;
         }
 
+        organizationId ??= await organizationIdForRep(rep.id);
         const lead = await storage.createSalesLead({
+          organizationId,
           name,
           email: typeof l?.email === "string" ? l.email : null,
           phone: typeof l?.phone === "string" ? l.phone : null,
@@ -68,7 +72,7 @@ export function createInboundRouter() {
           status: "prospect",
           ownerRepId: rep.id,
           xphereRef,
-        } as Parameters<typeof storage.createSalesLead>[0]);
+        });
 
         const address =
           typeof l?.address === "string" && l.address.trim() ? l.address.trim() : null;

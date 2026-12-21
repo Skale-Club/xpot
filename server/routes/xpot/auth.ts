@@ -39,6 +39,8 @@ export function createAuthRouter() {
         rep: actor!.rep,
         // Which of the four panels this person gets (shared/profiles.ts).
         profile: profileOf({ user: actor!.user, organizations }),
+        // The central session guard has already revalidated this marker for this request.
+        reviewCatalogMode: Boolean(req.session?.playReview),
         organizations,
         organizationMemberships,
         activeVisit: enrichedVisit,

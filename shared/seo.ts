@@ -22,7 +22,7 @@ export function formatTitle(...parts: Array<string | null | undefined>): string 
 
 export const SEO_LANGS = ["en", "pt", "es"] as const;
 export type SeoLang = (typeof SEO_LANGS)[number];
-export type PublicSeoPage = "home" | "privacy" | "terms";
+export type PublicSeoPage = "home" | "privacy" | "terms" | "delete-account";
 
 const LOCALE: Record<SeoLang, string> = {
   en: "en_US",
@@ -51,6 +51,10 @@ const COPY: Record<SeoLang, Record<PublicSeoPage, { title: string; description: 
       title: formatTitle("Terms of Service", "Xpot"),
       description: "Read the terms that govern access to and use of the Xpot field sales and QR/NFC platform.",
     },
+    "delete-account": {
+      title: formatTitle("Delete your account", "Xpot"),
+      description: "Request deletion of your Xpot account and learn what data Skale Club deletes or keeps.",
+    },
   },
   pt: {
     home: {
@@ -66,6 +70,10 @@ const COPY: Record<SeoLang, Record<PublicSeoPage, { title: string; description: 
       title: formatTitle("Termos de Uso", "Xpot"),
       description: "Leia os termos que regem o acesso e o uso da plataforma Xpot de vendas externas e QR/NFC.",
     },
+    "delete-account": {
+      title: formatTitle("Excluir sua conta", "Xpot"),
+      description: "Solicite a exclusão da sua conta Xpot e saiba quais dados a Skale Club exclui ou mantém.",
+    },
   },
   es: {
     home: {
@@ -80,6 +88,10 @@ const COPY: Record<SeoLang, Record<PublicSeoPage, { title: string; description: 
     terms: {
       title: formatTitle("Términos del Servicio", "Xpot"),
       description: "Lee los términos que rigen el acceso y el uso de la plataforma Xpot de ventas de campo y QR/NFC.",
+    },
+    "delete-account": {
+      title: formatTitle("Eliminar tu cuenta", "Xpot"),
+      description: "Solicita la eliminación de tu cuenta de Xpot y conoce qué datos elimina o conserva Skale Club.",
     },
   },
 };
@@ -146,7 +158,7 @@ export function parsePublicSeoPath(pathname: string): { page: PublicSeoPage; lan
   }
 
   if (parts.length === 0) return { page: "home", lang };
-  if (parts.length === 1 && (parts[0] === "privacy" || parts[0] === "terms")) {
+  if (parts.length === 1 && (parts[0] === "privacy" || parts[0] === "terms" || parts[0] === "delete-account")) {
     return { page: parts[0], lang };
   }
   return null;

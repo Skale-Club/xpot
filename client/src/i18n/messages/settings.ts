@@ -6,6 +6,7 @@ import type { Dictionary } from "../index";
 const en = {
   title: "Settings",
   groupAccount: "My account",
+  deleteAccount: "Delete account",
   languageHint: "Choose the language of the app on this device.",
 
   // Profile
@@ -41,6 +42,7 @@ export const settingsMessages: Dictionary<typeof en> = {
   pt: {
     title: "Configurações",
     groupAccount: "Minha conta",
+    deleteAccount: "Excluir conta",
     languageHint: "Escolha o idioma do app neste aparelho.",
 
     sectionProfile: "Perfil",
@@ -67,6 +69,7 @@ export const settingsMessages: Dictionary<typeof en> = {
   es: {
     title: "Ajustes",
     groupAccount: "Mi cuenta",
+    deleteAccount: "Eliminar cuenta",
     languageHint: "Elige el idioma de la app en este dispositivo.",
 
     sectionProfile: "Perfil",

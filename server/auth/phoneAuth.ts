@@ -1,5 +1,6 @@
 import { googleAuthConfig } from './googleIdentity.js';
 import { bindGoogleIdentities, userIdForGoogleIdentity, type IdentityBinding } from './googleIdentityStore.js';
+import { configuredPlayReviewUserId, matchesPlayReviewSession, playReviewAuthConfig, publicPlayReviewAuthConfig } from './playReviewConfig.js';
 import { createHash, randomInt, timingSafeEqual } from "crypto";
 import type { Express, Request, Response } from "express";
 import { and, desc, eq, gt, sql } from "drizzle-orm";
@@ -248,7 +249,17 @@ export async function accessOf(user: User): Promise<PhoneAuthStatus> {
   return application?.status && application.status !== "draft" ? "pending" : "new";
 }
 
+export function regenerateSession(req: Request) {
+  return new Promise<void>((resolve, reject) => req.session.regenerate(error => error ? reject(error) : resolve()));
+}
+
 export async function startSession(req: Request, user: User) {
+  if (user.id === configuredPlayReviewUserId()) {
+    const config = playReviewAuthConfig();
+    if (!config || !matchesPlayReviewSession(req.session.playReview, config)) throw new Error('Review session required');
+  } else {
+    delete req.session.playReview;
+  }
   const sess = req.session as any;
   sess.userId = user.id;
   sess.email = user.email;
@@ -331,6 +342,7 @@ export function registerPhoneAuthRoutes(app: Express, sms: SmsSender = defaultSm
     res.json({
       provider: google.enabled ? 'google' : 'legacy',
       google: google.enabled ? google : undefined,
+      playReview: publicPlayReviewAuthConfig(),
       smsLive,
       supportWhatsapp: normalizePhone(process.env.XPOT_SUPPORT_WHATSAPP ?? "") ?? null,
       countryIso: countryIsoFromHeaders(req.headers),

@@ -6,6 +6,7 @@ dist
 .claude
 .cache
 tests
+docs/documentation
 nfc-provisioner
 *.log
 

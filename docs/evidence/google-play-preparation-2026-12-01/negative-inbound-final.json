@@ -1,0 +1,47 @@
+{
+  "testedAt": "2026-12-02T02:02:02.349Z",
+  "commit": "709370dcfbf01afd0fbd36799067da34c7749bb8",
+  "passed": true,
+  "rows": [
+    {
+      "path": "/api/integrations/stuscle/wholesale/verify",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "path": "/api/integrations/stuscle/wholesale/verify",
+      "credential": "invalid",
+      "status": 401
+    },
+    {
+      "path": "/api/xpot/inbound/prospects",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "path": "/api/xpot/inbound/prospects",
+      "credential": "invalid",
+      "status": 401
+    },
+    {
+      "path": "/api/xpot/inbound/tasks",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "path": "/api/xpot/inbound/tasks",
+      "credential": "invalid",
+      "status": 401
+    },
+    {
+      "path": "/api/integrations/stuscle/wholesale/orders",
+      "credential": "missing",
+      "status": 401
+    },
+    {
+      "path": "/api/integrations/stuscle/wholesale/orders",
+      "credential": "invalid",
+      "status": 401
+    }
+  ]
+}

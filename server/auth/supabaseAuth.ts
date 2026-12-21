@@ -6,6 +6,7 @@ import { retryIfConnectionDropped } from "../lib/db-connection.js";
 import { users } from "#shared/schema.js";
 import { eq } from "drizzle-orm";
 import { normalizeIpKey, rateLimit } from "../tags/rateLimit.js";
+import { requirePlayReviewSession } from "./playReviewAuth.js";
 
 export async function setupSupabaseAuth(app: Express) {
   app.set("trust proxy", 1);
@@ -45,6 +46,7 @@ export async function setupSupabaseAuth(app: Express) {
       },
     })
   );
+  app.use(["/api", "/oauth"], requirePlayReviewSession);
 
   // The Supabase-token exchange is retired. Google Cloud credentials use
   // /api/auth/identity; the application's own secure session cookie remains.

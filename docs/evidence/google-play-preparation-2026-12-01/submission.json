@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-02T02:01:25.654Z",
+  "app": "Xpot: Field Sales",
+  "package": "com.xpot.app",
+  "developerId": "9003252933054961379",
+  "appId": "4975931536316650085",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "countries": [
+    "Brazil",
+    "United States"
+  ],
+  "submittedChanges": 13,
+  "observedStatus": "Changes in review",
+  "automatedChecksPending": true,
+  "consoleUrl": "https://play.google.com/console/u/0/developers/9003252933054961379/app/4975931536316650085/publishing",
+  "reviewAccessSaved": true,
+  "targetAge": "18 and over",
+  "dataSafetyTypes": 19,
+  "managedPublishing": "off",
+  "publicAvailabilityVerified": false,
+  "runtimeCommit": "709370dcfbf01afd0fbd36799067da34c7749bb8"
+}

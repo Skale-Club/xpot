@@ -17,6 +17,11 @@ export function googleAuthConfig() {
 export async function verifyGoogleIdentity(token: string): Promise<GoogleIdentity> {
   const { projectId, enabled } = googleAuthConfig();
   if (!enabled || !projectId) throw new Error('Google authentication is not enabled');
+  return identityFromVerifiedClaims(await verifyFirebaseToken(token, projectId));
+}
+
+/** Verify the Firebase token before checking the caller's provider and identity policy. */
+export async function verifyFirebaseToken(token: string, projectId: string) {
   const { payload } = await jwtVerify(token, keys, {
     algorithms: ['RS256'], audience: projectId, issuer: `https://securetoken.google.com/${projectId}`,
     requiredClaims: ['sub', 'iat', 'exp', 'auth_time'], maxTokenAge: '65m',
@@ -24,7 +29,7 @@ export async function verifyGoogleIdentity(token: string): Promise<GoogleIdentit
     // must not read a fresh token as one from the future.
     clockTolerance: '5m',
   });
-  return identityFromVerifiedClaims(payload);
+  return payload;
 }
 
 /** This function accepts only claims already verified by jwtVerify above. */

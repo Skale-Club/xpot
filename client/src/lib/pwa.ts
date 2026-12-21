@@ -1,3 +1,5 @@
+import { isAndroidTwaReferrer } from "@shared/androidTwa";
+
 // PWA launch helpers.
 //
 // A browser tab and the installed app want different things from "/": the tab
@@ -14,7 +16,8 @@ export function isStandaloneDisplay(): boolean {
     window.matchMedia?.("(display-mode: fullscreen)").matches === true ||
     window.matchMedia?.("(display-mode: minimal-ui)").matches === true ||
     // iOS Safari legacy flag — still the only reliable signal on older iOS.
-    (window.navigator as unknown as { standalone?: boolean }).standalone === true
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true ||
+    (typeof document !== "undefined" && isAndroidTwaReferrer(document.referrer))
   );
 }
 

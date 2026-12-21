@@ -7,6 +7,7 @@ import {
   parsePublicSeoPath,
   publicPagePath,
   renderSeoHead,
+  SEO_LANGS,
 } from "../shared/seo.js";
 import { injectSeoHead, landingChunkPreloads, SEO_HEAD_MARKER, staticCacheControl } from "../server/seo.js";
 
@@ -39,6 +40,20 @@ describe("public SEO routes", () => {
     expect(head).toContain('property="og:image:width" content="1200"');
     expect(head).toContain('type="application/ld+json"');
     expect(head).toContain('"@type":"SoftwareApplication"');
+  });
+
+  it("serves localized, indexable account deletion pages", () => {
+    const paths = ["/delete-account", "/pt/delete-account", "/es/delete-account"];
+    for (const [index, lang] of SEO_LANGS.entries()) {
+      const pathname = paths[index];
+      expect(publicPagePath("delete-account", lang)).toBe(pathname);
+      expect(parsePublicSeoPath(pathname)).toEqual({ page: "delete-account", lang });
+      const head = renderSeoHead(pathname);
+      expect(head).toContain('name="robots" content="index, follow, max-image-preview:large"');
+      expect(head).toContain(`rel="canonical" href="https://xpot.place${pathname}"`);
+      expect(head).toContain('hreflang="x-default" href="https://xpot.place/delete-account"');
+      expect(head).toContain('hreflang="pt" href="https://xpot.place/pt/delete-account"');
+    }
   });
 
   it("keeps authenticated and operational routes out of search", () => {
@@ -114,6 +129,9 @@ describe("crawler files", () => {
     const sitemap = fs.readFileSync(path.join(publicDir, "sitemap.xml"), "utf8");
     for (const url of ["https://xpot.place/", "https://xpot.place/pt", "https://xpot.place/es", "https://xpot.place/privacy", "https://xpot.place/pt/terms"]) {
       expect(sitemap).toContain(`<loc>${url}</loc>`);
+    }
+    for (const lang of SEO_LANGS) {
+      expect(sitemap).toContain(`<loc>https://xpot.place${publicPagePath("delete-account", lang)}</loc>`);
     }
   });
 });

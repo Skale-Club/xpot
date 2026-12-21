@@ -33,6 +33,7 @@ import { LanguagePicker } from "@/components/LanguagePicker";
 import { PhoneSignIn } from "@/components/PhoneSignIn";
 import { GradientTopLine } from "@/components/xpot/GradientTopLine";
 import { XpotLogo } from "@/components/xpot/XpotLogo";
+import { DocumentationLink } from "@/components/xpot/DocumentationLink";
 import { interpolate, translate, useT } from "@/i18n";
 import { landingMessages } from "@/i18n/messages/landing";
 import { defaultLandingContent } from "@/lib/landingContent";
@@ -619,10 +620,12 @@ export function XpotLandingPage() {
             <XpotLogo className="h-8 w-auto" />
           </div>
           <p className="mt-3 font-medium text-white/60">{content.footer.tagline}</p>
-          <p className="mt-3 flex justify-center gap-4">
+          <p className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 px-4">
             <Link href={publicPagePath("privacy", t.lang)} className="transition-colors hover:text-white">{content.footer.privacyLabel}</Link>
             <span aria-hidden>·</span>
             <Link href={publicPagePath("terms", t.lang)} className="transition-colors hover:text-white">{content.footer.termsLabel}</Link>
+            <span aria-hidden>·</span>
+            <DocumentationLink className="transition-colors hover:text-white" />
           </p>
           <p className="mt-2">{interpolate(content.footer.rights, { year: new Date().getFullYear() })}</p>
         </footer>

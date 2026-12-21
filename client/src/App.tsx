@@ -207,6 +207,9 @@ export default function App() {
         <Route path="/pt/terms">{() => <LegalPage doc="terms" />}</Route>
         <Route path="/es/privacy">{() => <LegalPage doc="privacy" />}</Route>
         <Route path="/es/terms">{() => <LegalPage doc="terms" />}</Route>
+        <Route path="/delete-account">{() => <LegalPage doc="delete-account" />}</Route>
+        <Route path="/pt/delete-account">{() => <LegalPage doc="delete-account" />}</Route>
+        <Route path="/es/delete-account">{() => <LegalPage doc="delete-account" />}</Route>
         {/* One teammate's work: Organizations › an organization › Team › a person. */}
         <Route path="/organizations/:organizationId/people/:repId">
           {(params) => <OrganizationPerson organizationId={Number(params.organizationId)} repId={Number(params.repId)} />}
