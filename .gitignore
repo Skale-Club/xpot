@@ -27,3 +27,7 @@ __pycache__/
 
 # Xpot Desktop launcher, compiled by npm run desktop:installer
 print-pipeline/setup/build/
+
+# Local interface workbench and source backups
+/.local/ui-explorer/
+/.worktrees/
