@@ -162,7 +162,7 @@ function XpotAppShell() {
 // resolveRootView (lib/pwa.ts) so it can be unit-tested.
 function RootRoute() {
   const standalone = useMemo(isStandaloneDisplay, []);
-  const { data: me, isLoading, error } = useQuery<XpotMeResponse>({
+  const { data: me, isLoading, isFetched, error } = useQuery<XpotMeResponse>({
     queryKey: ["/api/xpot/me"],
     retry: false,
     enabled: standalone,
@@ -171,6 +171,7 @@ function RootRoute() {
   const view = resolveRootView({
     standalone,
     isLoading,
+    hasAnswered: isFetched,
     hasSession: Boolean(me),
     error,
   });

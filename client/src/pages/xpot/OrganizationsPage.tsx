@@ -22,7 +22,7 @@ import { DANGER_OUTLINE, GLASS_CLASS, GLASS_SUBTLE_CLASS } from "@/components/xp
 import { Tabs } from "@/components/xpot/Tabs";
 import { apiRequest } from "@/lib/queryClient";
 import { describeApiError } from "@/lib/apiErrors";
-import { managementReach, ownedOrganizationId, profileOfMe } from "@/lib/adminMode";
+import { managementReach, ownedOrganizationId, profileOfMe, useViewerAccess } from "@/lib/adminMode";
 import { formatDate } from "@/lib/dates";
 import { formatMoney, formatPhone } from "@/lib/format";
 import { useToast } from "@/hooks/use-toast";
@@ -140,7 +140,7 @@ function OrganizationsEntry() {
 /**
  * The organizations as one table (the app's CompactDataTable, as in Tags › Customers), so thirty of them still read
  * at a glance: name, type (platform) or your role, members, status and created date, each row opening its workspace.
- * The shared filter bar searches by name and narrows by type and status; on a phone the rows become a compact list.
+ * The shared filter bar searches by name and narrows by type and status; below desktop the rows become a compact list.
  */
 function OrganizationsList() {
   const [, navigate] = useLocation();
@@ -151,6 +151,8 @@ function OrganizationsList() {
   const { data: me } = useQuery<XpotMeResponse>({ queryKey: ["/api/xpot/me"] });
   const { data: organizations = [], isLoading, error, refetch } = useQuery<Organization[]>({ queryKey: ["/api/xpot/organizations"] });
   const mayCreate = isPlatformManager(me);
+  // On a phone the management frame already says the title (AppLayout) and its bottom bar has the way back.
+  const framed = useViewerAccess().adminMode && !isDesktop;
   const { data: reps = [] } = useQuery<Person[]>({ queryKey: ["/api/xpot/admin/reps"], enabled: mayCreate });
   const [name, setName] = useState("");
   const [repAdminId, setRepAdminId] = useState("");
@@ -230,21 +232,30 @@ function OrganizationsList() {
     },
   ];
 
+  const createButtons = mayCreate ? (
+    <>
+      <Button type="button" variant="secondary" size="sm" onClick={() => setCreating((open) => !open)} aria-expanded={creating} data-testid="new-organization-open"><Plus />{t("newOrganization")}</Button>
+      <NewPartnerDialog />
+    </>
+  ) : null;
+
   return (
-    <AppLayout title={t("title")} size="wide">
+    <AppLayout title={t("title")} size="wide" mobileMaxWidth="max-w-5xl">
       <div className="space-y-4">
-        <PageHeader
-          backHref={mayCreate ? "/admin" : undefined}
-          title={t("title")}
-          description={t("intro")}
-          className="mb-2"
-          actions={mayCreate ? (
-            <div className="flex flex-wrap gap-2">
-              <Button type="button" variant="secondary" size="sm" onClick={() => setCreating((open) => !open)} aria-expanded={creating} data-testid="new-organization-open"><Plus />{t("newOrganization")}</Button>
-              <NewPartnerDialog />
-            </div>
-          ) : undefined}
-        />
+        {framed ? (
+          <>
+            <p className="-mt-3 text-sm text-white/50">{t("intro")}</p>
+            {createButtons ? <div className="flex flex-wrap gap-2 [&>button]:min-h-11 [&>button]:flex-1">{createButtons}</div> : null}
+          </>
+        ) : (
+          <PageHeader
+            backHref={mayCreate ? "/admin" : undefined}
+            title={t("title")}
+            description={t("intro")}
+            className="mb-2"
+            actions={createButtons ?? undefined}
+          />
+        )}
 
         {mayCreate && creating && (
           <form
@@ -295,12 +306,12 @@ function OrganizationsList() {
                   onRowClick={open}
                   getRowAriaLabel={(organization) => t("openOrganization", { name: organization.name })}
                   getRowClassName={(organization) => (organization.isActive ? "" : "opacity-60")}
-                  className="hidden sm:block"
+                  className="hidden lg:block"
                   testId="organizations-list"
                   getRowTestId={(organization) => `organization-row-${organization.id}`}
                 />
 
-                <div className={`divide-y divide-white/[0.055] overflow-hidden rounded-2xl sm:hidden ${GLASS_SUBTLE_CLASS}`}>
+                <div className={`divide-y divide-white/[0.055] overflow-hidden rounded-2xl lg:hidden ${GLASS_SUBTLE_CLASS}`}>
                   {paged.visible.map((organization) => (
                     <button
                       key={organization.id}
