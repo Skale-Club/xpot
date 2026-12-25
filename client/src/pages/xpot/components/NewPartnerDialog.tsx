@@ -61,7 +61,9 @@ export function NewPartnerDialog() {
     <>
       <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)} data-testid="new-partner-open">
         <Handshake />
-        {m("newPartner")}
+        {/* On a phone it shares a row with "New organization": the short name fits, the dialog says the rest. */}
+        <span className="lg:hidden">{m("newPartnerTitle")}</span>
+        <span className="hidden lg:inline">{m("newPartner")}</span>
       </Button>
       {open ? (
         <Dialog open onOpenChange={(next) => { if (!next && !create.isPending) reset(); }}>

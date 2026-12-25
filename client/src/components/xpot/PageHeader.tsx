@@ -7,7 +7,8 @@ import { EYEBROW, MODULE_ACCENT, type ModuleAccent } from "./surface";
 
 // The one page header (Settings, Admin, Tags screens, detail pages): an
 // optional round 44px back button, an eyebrow, the title and actions on the
-// right, all on one row. With `safeArea` (the default) it pads itself below
+// right, all on one row; actions too wide for the row drop below the title
+// instead of squeezing it. With `safeArea` (the default) it pads itself below
 // the notch: the installed app draws under a black-translucent status bar.
 //
 //   <PageHeader backHref="/settings" eyebrow={t("account")} title={t("profile")}
@@ -75,7 +76,7 @@ export function PageHeader({
   const hasBack = Boolean(backHref || onBack);
   return (
     <header
-      className={`mb-5 flex items-start gap-2 ${className}`}
+      className={`mb-5 flex flex-wrap items-start gap-2 ${className}`}
       style={safeArea ? { paddingTop: "env(safe-area-inset-top)" } : undefined}
     >
       {hasBack ? (
@@ -88,12 +89,12 @@ export function PageHeader({
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
         </BackTarget>
       ) : null}
-      <div className={`min-w-0 flex-1 ${hasBack ? "pt-1" : ""}`}>
+      <div className={`min-w-0 flex-1 basis-32 ${hasBack ? "pt-1" : ""}`}>
         {eyebrow ? <p className={accent ? EYEBROW.replace("text-white/40", MODULE_ACCENT[accent].text) : EYEBROW}>{eyebrow}</p> : null}
         <h1 className="mt-0.5 break-words text-2xl font-bold leading-tight tracking-tight text-white">{title}</h1>
         {description ? <p className="mt-1 text-sm text-white/50">{description}</p> : null}
       </div>
-      {actions ? <div className="flex shrink-0 items-center gap-2 pt-1">{actions}</div> : null}
+      {actions ? <div className="flex max-w-full shrink-0 items-center gap-2 pt-1">{actions}</div> : null}
     </header>
   );
 }
