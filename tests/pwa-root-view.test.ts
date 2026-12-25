@@ -69,6 +69,21 @@ describe("resolveRootView", () => {
     }
   });
 
+  it("keeps the landing while a failed session lookup is asked again", () => {
+    // The landing refetches /api/xpot/me when it mounts; the query reads as
+    // loading with no error meanwhile. Going back to the splash here unmounts
+    // the landing and loops forever (the installed app, signed out).
+    expect(
+      resolveRootView({ standalone: true, isLoading: true, hasAnswered: true, hasSession: false, error: null }),
+    ).toBe("landing");
+  });
+
+  it("still holds the splash for the first lookup", () => {
+    expect(
+      resolveRootView({ standalone: true, isLoading: true, hasAnswered: false, hasSession: false, error: null }),
+    ).toBe("loading");
+  });
+
   it("shows the landing on a clean unauthenticated launch (no session, no error)", () => {
     expect(
       resolveRootView({ standalone: true, isLoading: false, hasSession: false, error: null }),

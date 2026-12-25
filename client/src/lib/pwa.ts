@@ -53,17 +53,24 @@ export type RootView = "landing" | "loading" | "workspace";
 export function resolveRootView(input: {
   standalone: boolean;
   isLoading: boolean;
+  /** /api/xpot/me has answered at least once since the page loaded (data or an error). */
+  hasAnswered?: boolean;
   hasSession: boolean;
   error: unknown;
 }): RootView {
-  const { standalone, isLoading, hasSession, error } = input;
+  const { standalone, isLoading, hasAnswered = false, hasSession, error } = input;
 
   // Browser tab — "/" is the public landing, no session lookup involved.
   if (!standalone) return "landing";
 
   // Installed app: resolve the session before painting, so a signed-in rep
   // never sees the marketing page's "Sign In" button flash on launch.
-  if (isLoading) return "loading";
+  // Only the FIRST lookup holds the splash. The landing asks for /api/xpot/me
+  // again when it mounts, and a refetch of a failed query reads as loading
+  // again (it drops the error too). Showing the splash for that refetch
+  // unmounts the landing, whose next mount refetches: a signed-out person
+  // opening the installed app got the loader forever, never the sign-in.
+  if (isLoading && !hasAnswered) return "loading";
   if (hasSession) return "workspace";
 
   const status = getHttpStatus(error);
