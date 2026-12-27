@@ -93,6 +93,26 @@ test.skipIf(process.env.TAGS_INTEGRATION !== '1')('phone and Google sign in on t
   expect((await googleOnly('POST','/api/auth/sign-in-methods',{idToken:'t'})).body.phone).toBe('+15550150009');
   expect((await signIn(browser())).body.status).toBe('active');
 
+  // An admin moves a rep to a new number: the old one stops opening the account, even though it signed in before.
+  const {changeRepPhone}=await import('../server/routes/xpot/resellerAccounts.js');
+  const repId=(await db.execute(sql`SELECT id FROM sales_reps WHERE user_id='google-auth-test-active'`)).rows[0].id as number;
+  await changeRepPhone(repId,{phone:'+15550150010'},{userId:'google-auth-test-admin',isAdmin:true});
+  verify.mockResolvedValue({uid:'phone-active',phone:'+15550150001',provider:'phone'});
+  const oldNumber=browser();
+  expect((await signIn(oldNumber)).body.status).toBe('new');
+  expect((await oldNumber('GET','/session')).body.userId).toBeNull();
+  verify.mockResolvedValue({uid:'phone-active-new',phone:'+15550150010',provider:'phone'});
+  const newNumber=browser();
+  expect((await signIn(newNumber)).body.status).toBe('active');
+  expect((await newNumber('GET','/session')).body.userId).toBe('google-auth-test-active');
+  // Whoever receives the old number next can use it for their own account.
+  await db.execute(sql`INSERT INTO users(id,phone,first_name) VALUES('google-auth-test-next','+15550150001','Next')`);
+  await db.execute(sql`INSERT INTO sales_reps(user_id,display_name,is_active) VALUES('google-auth-test-next','Next',true)`);
+  verify.mockResolvedValue({uid:'phone-active',phone:'+15550150001',provider:'phone'});
+  const nextOwner=browser();
+  expect((await signIn(nextOwner)).body.status).toBe('active');
+  expect((await nextOwner('GET','/session')).body.userId).toBe('google-auth-test-next');
+
   verify.mockRejectedValue(new Error('Invalid signature'));
   expect((await signIn(browser())).status).toBe(401);
   expect((await browser()('POST','/api/auth/identity',{idToken:'x'},'https://other.test')).status).toBe(403);

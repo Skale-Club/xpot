@@ -49,6 +49,12 @@ export async function googleAccountsOf(userId: string): Promise<Array<{ email: s
   return result.rows.map(row => ({ email: (row.email as string | null) ?? null }));
 }
 
+/** Frees a phone identity from an account that now signs in with another number. */
+export async function unlinkPhoneIdentity(identity: IdentityBinding, userId: string) {
+  await db.execute(sql`DELETE FROM auth_google_identities
+    WHERE project_id=${identity.projectId} AND subject=${identity.uid} AND user_id=${userId} AND (provider='phone' OR provider IS NULL)`);
+}
+
 export async function unlinkGoogleAccounts(userId: string) {
   await db.execute(sql`DELETE FROM auth_google_identities WHERE user_id=${userId} AND provider='google.com'`);
 }

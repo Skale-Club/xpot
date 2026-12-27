@@ -1,5 +1,9 @@
 # What's new
 
+## December 27, 2026
+
+- **Changed phone number:** after an admin changes the phone a rep signs in with, the old number no longer opens that account.
+
 ## December 25, 2026
 
 - **Installed app:** when your session has ended, the app now opens the sign-in screen. Before, it could stay on the loading dots. No reinstall is needed. See [Getting started](./getting-started.md).

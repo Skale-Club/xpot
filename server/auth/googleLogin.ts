@@ -4,7 +4,7 @@ import { db } from '../db.js';
 import { users } from '#shared/schema.js';
 import { normalizeIpKey, rateLimit } from '../tags/rateLimit.js';
 import { googleAuthConfig, verifyGoogleIdentity } from './googleIdentity.js';
-import { bindGoogleIdentities, isPlayReviewerLocalUser, userIdForGoogleIdentity, type IdentityBinding } from './googleIdentityStore.js';
+import { bindGoogleIdentities, isPlayReviewerLocalUser, unlinkPhoneIdentity, userIdForGoogleIdentity, type IdentityBinding } from './googleIdentityStore.js';
 import { accessOf, findUserByPhone, regenerateSession, rememberApplicant, startSession } from './phoneAuth.js';
 import { isSameAuthOrigin } from './sameOrigin.js';
 
@@ -12,7 +12,10 @@ async function findAccount(binding: IdentityBinding, phone?: string) {
   const linkedId = await userIdForGoogleIdentity(binding);
   if (linkedId) {
     const user = (await db.select().from(users).where(eq(users.id, linkedId)).limit(1))[0];
-    if (user) return user;
+    // A number that was replaced (Admin → Reps changes it without the person here) no longer opens the account.
+    const replaced = binding.provider === 'phone' && user?.phone && user.phone !== phone;
+    if (user && !replaced) return user;
+    if (replaced) await unlinkPhoneIdentity(binding, linkedId);
   }
   if (phone) return findUserByPhone(phone);
   // A Google account whose email Google verified opens the one account that
